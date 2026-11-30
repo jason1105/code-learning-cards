@@ -1,11 +1,14 @@
 {
-  "date": "2026-11-29",
-  "repo_name": "rustdesk/rustdesk",
-  "repo_url": "https://github.com/rustdesk/rustdesk",
-  "repo_description": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
-  "language": "Rust",
-  "stars": 132048,
+  "date": "2026-11-30",
+  "repo_name": "OpenHands/OpenHands",
+  "repo_url": "https://github.com/OpenHands/OpenHands",
+  "repo_description": "🙌 OpenHands: AI-Driven Development",
+  "language": "TypeScript",
+  "stars": 94624,
   "card_content": {
-    "raw": "{\"core_point\":\"发布构建应避免复用 CI 缓存，以保证二进制产物的干净、可复现和可信。\",\"deep_understanding\":\"CI 缓存能显著缩短编译时间，但也可能带入陈旧依赖或环境污染。RustDesk 在发布二进制构建中不恢复任何缓存，同时为常规 CI 设计 vcpkg 二进制缓存，体现了开发提速与发布求稳的分层策略。\",\"use_cases\":\"适用于 Rust/Flutter 等跨平台远程桌面项目的发布流水线：PR 构建用缓存加速，tag/release 构建用干净环境产出可审计的安装包。\",\"thinking_question\":\"如果禁用缓存让发布流水线明显变慢，你会如何设计分层缓存与"
+    "core_point": "成熟的 AI 开发平台靠“多包独立版本 + 自动化发布流水线 + 组织级应用治理”三者配合，来支撑快速迭代与安全交付。",
+    "deep_understanding": "从最近的提交可以看到，agent-server、automation、extensions 各自维护独立版本号，并由发布机器人统一升级，这说明 OpenHands 采用的是 monorepo 下多包解耦发版的工程模型。与此同时，CI 会在 Agent Canvas 发布时自动创建 enterprise bump PR，把“上游发布→下游企业版跟进”从人工操作变成流水线动作；云端后端只提供组织已批准的 Apps，则把权限边界前移到服务端而不是前端。此外，服务暂停测试要等待两个心跳文件齐备，反映出长连接与健康检查场景对状态一致性的严格要求。",
+    "use_cases": "适用于平台型团队设计多包版本策略与 release bot（发布机器人）；适用于 AI Agent 平台的插件/应用市场做组织级审批与灰度；也适用于微服务健康检查、服务暂停恢复类的集成测试设计。",
+    "thinking_question": "如果上游组件的版本更新非常频繁，你会如何设计一套自动同步与回归验证机制，既能及时跟上企业版依赖，又能避免版本漂移带来的兼容性风险？"
   }
 }
