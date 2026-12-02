@@ -1,14 +1,14 @@
 {
-  "date": "2026-11-30",
-  "repo_name": "OpenHands/OpenHands",
-  "repo_url": "https://github.com/OpenHands/OpenHands",
-  "repo_description": "🙌 OpenHands: AI-Driven Development",
-  "language": "TypeScript",
-  "stars": 94624,
+  "date": "2026-12-02",
+  "repo_name": "PurpleI2P/i2pd",
+  "repo_url": "https://github.com/PurpleI2P/i2pd",
+  "repo_description": " 🛡 I2P: End-to-End encrypted and anonymous Internet",
+  "language": "C++",
+  "stars": 4288,
   "card_content": {
-    "core_point": "成熟的 AI 开发平台靠“多包独立版本 + 自动化发布流水线 + 组织级应用治理”三者配合，来支撑快速迭代与安全交付。",
-    "deep_understanding": "从最近的提交可以看到，agent-server、automation、extensions 各自维护独立版本号，并由发布机器人统一升级，这说明 OpenHands 采用的是 monorepo 下多包解耦发版的工程模型。与此同时，CI 会在 Agent Canvas 发布时自动创建 enterprise bump PR，把“上游发布→下游企业版跟进”从人工操作变成流水线动作；云端后端只提供组织已批准的 Apps，则把权限边界前移到服务端而不是前端。此外，服务暂停测试要等待两个心跳文件齐备，反映出长连接与健康检查场景对状态一致性的严格要求。",
-    "use_cases": "适用于平台型团队设计多包版本策略与 release bot（发布机器人）；适用于 AI Agent 平台的插件/应用市场做组织级审批与灰度；也适用于微服务健康检查、服务暂停恢复类的集成测试设计。",
-    "thinking_question": "如果上游组件的版本更新非常频繁，你会如何设计一套自动同步与回归验证机制，既能及时跟上企业版依赖，又能避免版本漂移带来的兼容性风险？"
+    "core_point": "在匿名网络实现中，安全加固与热路径性能优化必须并重：对未认证输入严格丢弃、解密失败安全返回、减少不必要分配。",
+    "deep_understanding": "I2P 作为端到端加密的匿名网络，协议实现需要默认对等体不可信。最近提交体现了典型防护思路：SSU2 忽略未认证对等体的地址块，ElGamal 解密在结果超出缓冲区时返回 false，并加强随机数处理。同时，接收包处理避免重复创建列表，说明安全关键代码也要关注高频路径上的资源分配与性能开销。",
+    "use_cases": "适用于匿名通信协议开发、C++ 网络服务安全审计、密码学解密边界检查、不可信输入处理，以及高频数据包路径的性能优化。",
+    "thinking_question": "在匿名网络协议中，面对未认证数据时，如何权衡“严格丢弃以降低攻击面”与“保留兼容性和未来扩展能力”？"
   }
 }
