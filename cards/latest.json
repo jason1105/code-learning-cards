@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-03",
-  "repo_name": "microsoft/PowerToys",
-  "repo_url": "https://github.com/microsoft/PowerToys",
-  "repo_description": "Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows",
-  "language": "C",
-  "stars": 141731,
+  "date": "2026-12-04",
+  "repo_name": "pbakaus/impeccable",
+  "repo_url": "https://github.com/pbakaus/impeccable",
+  "repo_description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+  "language": "Rust",
+  "stars": 121926,
   "card_content": {
-    "core_point": "通过移除 WPF/WinForms 依赖，把预览逻辑与具体 UI 框架解耦，让同一套组件能在不同宿主中复用并独立演进。",
-    "deep_understanding": "最近几个提交（Peek 移除 WPF ContextMenu、Preview Pane 清理 WinForms 样板代码、Settings 清除残留 WPF 引用）本质上是在做架构分层：把「预览什么内容」与「用什么 UI 框架呈现」拆开，减少对 Common.UI 等共享层的隐式耦合。与此同时，Markdown/Monaco 处理器开始显式处理 WebView2 初始化失败，说明解耦之后组件需要自己承担第三方运行时的容错与降级责任，而不是依赖宿主兜底。",
-    "use_cases": "适用于桌面应用的渐进式 UI 框架迁移（如 WPF 迁移到 WinUI 3）、同一预览组件被多个宿主（Peek 窗口、预览窗格、设置页）复用、以及插件化架构中避免共享层变成「什么都依赖」的巨石模块。",
-    "thinking_question": "如果一个预览组件要同时被 WPF 和 WinUI 宿主使用，你会把「右键上下文菜单」这类强平台相关的交互放在哪一层，才能既保持核心逻辑复用、又不丢失各平台的交互特性？"
+    "core_point": "Impeccable 把“设计品味”写成一套编码智能体能直接调用的设计词汇与命令（polish、bolder、critique、audit），让 AI 产出的界面从“能跑”提升到“能看”。",
+    "deep_understanding": "它本身不是 UI 组件库，而是在编码智能体之上增加的一层设计语义层与工具链：用少量明确的动词，把“再精致一点”“再大胆一点”这类模糊审美诉求，变成结构化、可复现的指令。再配合 CLI 的 detect 输出 JSON、健康度上传与 MCP 登录等能力，设计评审从“靠人凭感觉”变成可以进入流水线、可追踪的工程环节；用 Rust 实现则保证了命令行工具的分发性能与跨平台体验。",
+    "use_cases": "在智能体生成页面的工作流里固定插入一步 critique 或 audit 作为质量检查点；在 CI 中运行 detect 并解析其 JSON 输出，为“AI 味”设计设定阈值，拦截不合格的 UI 变更；团队用统一的 polish、bolder 词汇替代各自随意的提示词，减少沟通损耗，也方便新人快速对齐设计标准。",
+    "thinking_question": "当“审美”被拆成可执行的检查项时，哪些维度是真能被规则判定的，哪些一旦被量化就可能被模型针对性“刷分”、反而催生新的同质化？"
   }
 }
