@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-04",
+    "repo_name": "pbakaus/impeccable",
+    "repo_url": "https://github.com/pbakaus/impeccable",
+    "repo_description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+    "language": "Rust",
+    "stars": 121926,
+    "card_content": {
+      "core_point": "Impeccable 把“设计品味”写成一套编码智能体能直接调用的设计词汇与命令（polish、bolder、critique、audit），让 AI 产出的界面从“能跑”提升到“能看”。",
+      "deep_understanding": "它本身不是 UI 组件库，而是在编码智能体之上增加的一层设计语义层与工具链：用少量明确的动词，把“再精致一点”“再大胆一点”这类模糊审美诉求，变成结构化、可复现的指令。再配合 CLI 的 detect 输出 JSON、健康度上传与 MCP 登录等能力，设计评审从“靠人凭感觉”变成可以进入流水线、可追踪的工程环节；用 Rust 实现则保证了命令行工具的分发性能与跨平台体验。",
+      "use_cases": "在智能体生成页面的工作流里固定插入一步 critique 或 audit 作为质量检查点；在 CI 中运行 detect 并解析其 JSON 输出，为“AI 味”设计设定阈值，拦截不合格的 UI 变更；团队用统一的 polish、bolder 词汇替代各自随意的提示词，减少沟通损耗，也方便新人快速对齐设计标准。",
+      "thinking_question": "当“审美”被拆成可执行的检查项时，哪些维度是真能被规则判定的，哪些一旦被量化就可能被模型针对性“刷分”、反而催生新的同质化？"
+    }
+  },
+  {
     "date": "2026-12-03",
     "repo_name": "microsoft/PowerToys",
     "repo_url": "https://github.com/microsoft/PowerToys",
@@ -394,20 +408,6 @@
       "deep_understanding": "Tauri 应用的前端运行在 WebView 中，主线程一旦被同步命令或锁等待占住，渲染与交互就会立即卡顿；因此即使业务逻辑写在 Rust 里，也要区分「异步命令」「阻塞任务交给专用线程池」「纯 CPU 计算」三类执行通道，避免阻塞事件循环和共享线程池。懒加载次要页面与编辑器能缩短首屏渲染路径，而批量读取 provider endpoint、跳过未变更的保存，则是从源头减少数据库往返次数和锁竞争——优化不只是「让代码跑得更快」，更是「让不该发生的读写不发生」。",
       "use_cases": "适用于本地优先的桌面工具（如配置管理、笔记/知识库、IDE 插件式工具）：设置页里几十个 provider 的配置表单按需挂载；同步命令批量拉取多个 provider 端点而不是循环单查；保存时先做脏值比对再落库；Linux 打包时替换 CLI 版本，避免 AppImage 把 libwayland-client 等系统库一起捆进去，从而减少发行体积和环境冲突。",
       "thinking_question": "在 Tauri 这类架构里，你如何判断一个命令应该写成纯 async command、放进 spawn_blocking 线程池，还是干脆合并成一次批量调用？另外，如果一个数据库查询单次只要 5ms，但每秒被调用几百次，你会优先优化它，还是先优化调用它的那段代码？"
-    }
-  },
-  {
-    "date": "2026-11-03",
-    "repo_name": "JetBrains/intellij-platform-gradle-plugin",
-    "repo_url": "https://github.com/JetBrains/intellij-platform-gradle-plugin",
-    "repo_description": "Gradle plugin for building plugins for JetBrains IDEs",
-    "language": "Kotlin",
-    "stars": 1533,
-    "card_content": {
-      "core_point": "intellij-platform-gradle-plugin 用于构建 JetBrains IDE 插件，其工程实践强调跨平台构建产物的路径安全、失败清理与可诊断性。",
-      "deep_understanding": "从近期提交看，该插件不仅要完成编译打包，还需处理 macOS DMG 挂载与复制异常、Windows 长路径导致 JVM 定位失败、JetBrains Runtime 归档目录嵌套等平台差异。通过缩短或扁平化路径、拒绝失败复制并保留原始错误、增强测试失败诊断，可以提升构建可靠性和问题定位效率。",
-      "use_cases": "在开发 IntelliJ 插件时，可用该插件配置目标 IDE 与 JetBrains Runtime，并在 CI 中构建 ZIP、DMG 等分发包；遇到 Windows 长路径或 macOS 打包失败时，可借鉴其清理部分产物、保留根因和调整归档路径的做法；其测试夹具清理与 VFS 缓存处理也适合用于增强插件测试稳定性。",
-      "thinking_question": "如果你的插件构建在某个平台因长路径或归档失败，你会如何设计任务级清理与错误上报，做到既不留下半成品又能快速定位根因？"
     }
   }
 ]
