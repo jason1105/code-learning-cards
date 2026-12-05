@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-04",
-  "repo_name": "pbakaus/impeccable",
-  "repo_url": "https://github.com/pbakaus/impeccable",
-  "repo_description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+  "date": "2026-12-05",
+  "repo_name": "model-checking/kani",
+  "repo_url": "https://github.com/model-checking/kani",
+  "repo_description": "A model checker for Rust programs.",
   "language": "Rust",
-  "stars": 121926,
+  "stars": 3827,
   "card_content": {
-    "core_point": "Impeccable 把“设计品味”写成一套编码智能体能直接调用的设计词汇与命令（polish、bolder、critique、audit），让 AI 产出的界面从“能跑”提升到“能看”。",
-    "deep_understanding": "它本身不是 UI 组件库，而是在编码智能体之上增加的一层设计语义层与工具链：用少量明确的动词，把“再精致一点”“再大胆一点”这类模糊审美诉求，变成结构化、可复现的指令。再配合 CLI 的 detect 输出 JSON、健康度上传与 MCP 登录等能力，设计评审从“靠人凭感觉”变成可以进入流水线、可追踪的工程环节；用 Rust 实现则保证了命令行工具的分发性能与跨平台体验。",
-    "use_cases": "在智能体生成页面的工作流里固定插入一步 critique 或 audit 作为质量检查点；在 CI 中运行 detect 并解析其 JSON 输出，为“AI 味”设计设定阈值，拦截不合格的 UI 变更；团队用统一的 polish、bolder 词汇替代各自随意的提示词，减少沟通损耗，也方便新人快速对齐设计标准。",
-    "thinking_question": "当“审美”被拆成可执行的检查项时，哪些维度是真能被规则判定的，哪些一旦被量化就可能被模型针对性“刷分”、反而催生新的同质化？"
+    "core_point": "Kani 是面向 Rust 程序的模型检查器，用于在开发早期系统探索执行路径并验证断言与安全属性。",
+    "deep_understanding": "Kani 基于符号执行与有界模型检查思想，将 Rust 程序中的分支、循环和关键断言转化为可求解的验证条件，从而寻找反例。它特别适合验证 unsafe 代码边界、内存安全假设和关键业务不变量，但不能简单替代大规模测试或全量形式化验证。",
+    "use_cases": "可用于在 CI 中验证加密库、解析器、嵌入式状态机或 unsafe 封装层的断言与边界条件，也可在重构前后检查关键不变量是否仍成立。",
+    "thinking_question": "在实际项目中，如何划分“用 Kani 做模型检查”的关键代码范围，并与常规测试、模糊测试形成互补，而不是陷入状态爆炸？"
   }
 }
