@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-05",
-  "repo_name": "model-checking/kani",
-  "repo_url": "https://github.com/model-checking/kani",
-  "repo_description": "A model checker for Rust programs.",
-  "language": "Rust",
-  "stars": 3827,
+  "date": "2026-12-06",
+  "repo_name": "1c7/chinese-independent-developer",
+  "repo_url": "https://github.com/1c7/chinese-independent-developer",
+  "repo_description": "👩🏿‍💻👨🏾‍💻👩🏼‍💻👨🏽‍💻👩🏻‍💻中国独立开发者项目列表 -- 分享大家都在做什么",
+  "language": "",
+  "stars": 62561,
   "card_content": {
-    "core_point": "Kani 是面向 Rust 程序的模型检查器，用于在开发早期系统探索执行路径并验证断言与安全属性。",
-    "deep_understanding": "Kani 基于符号执行与有界模型检查思想，将 Rust 程序中的分支、循环和关键断言转化为可求解的验证条件，从而寻找反例。它特别适合验证 unsafe 代码边界、内存安全假设和关键业务不变量，但不能简单替代大规模测试或全量形式化验证。",
-    "use_cases": "可用于在 CI 中验证加密库、解析器、嵌入式状态机或 unsafe 封装层的断言与边界条件，也可在重构前后检查关键不变量是否仍成立。",
-    "thinking_question": "在实际项目中，如何划分“用 Kani 做模型检查”的关键代码范围，并与常规测试、模糊测试形成互补，而不是陷入状态爆炸？"
+    "core_point": "该仓库是一个通过社区协作持续策展中国独立开发者项目的信息型开源项目，核心价值在于标准化收录、分类更新与历史归档。",
+    "deep_understanding": "它不是代码框架，而是以 README 为主要载体的项目索引，近期提交体现了收录新项目、迁移历史条目到 README-2026.md 以及合并 PR 的维护流程。随着条目增长，仓库需要兼顾可发现性、信息时效性和维护成本，因此分类、归档和审核机制比单纯堆叠链接更重要。",
+    "use_cases": "独立开发者可从中寻找产品灵感、了解同类项目并获得曝光；学习者可研究开源社区运营、信息架构和 PR 协作流程；维护者可借鉴其归档与收录机制来管理持续增长的资源列表。",
+    "thinking_question": "当独立开发者项目列表规模持续增长时，你会如何设计分类、归档和审核机制，既保证项目可发现性，又控制社区维护成本？"
   }
 }
