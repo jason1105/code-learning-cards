@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-06",
-  "repo_name": "1c7/chinese-independent-developer",
-  "repo_url": "https://github.com/1c7/chinese-independent-developer",
-  "repo_description": "👩🏿‍💻👨🏾‍💻👩🏼‍💻👨🏽‍💻👩🏻‍💻中国独立开发者项目列表 -- 分享大家都在做什么",
-  "language": "",
-  "stars": 62561,
+  "date": "2026-12-07",
+  "repo_name": "nvm-sh/nvm",
+  "repo_url": "https://github.com/nvm-sh/nvm",
+  "repo_description": "Node Version Manager - POSIX-compliant bash script to manage multiple active node.js versions.",
+  "language": "Shell",
+  "stars": 96401,
   "card_content": {
-    "core_point": "该仓库是一个通过社区协作持续策展中国独立开发者项目的信息型开源项目，核心价值在于标准化收录、分类更新与历史归档。",
-    "deep_understanding": "它不是代码框架，而是以 README 为主要载体的项目索引，近期提交体现了收录新项目、迁移历史条目到 README-2026.md 以及合并 PR 的维护流程。随着条目增长，仓库需要兼顾可发现性、信息时效性和维护成本，因此分类、归档和审核机制比单纯堆叠链接更重要。",
-    "use_cases": "独立开发者可从中寻找产品灵感、了解同类项目并获得曝光；学习者可研究开源社区运营、信息架构和 PR 协作流程；维护者可借鉴其归档与收录机制来管理持续增长的资源列表。",
-    "thinking_question": "当独立开发者项目列表规模持续增长时，你会如何设计分类、归档和审核机制，既保证项目可发现性，又控制社区维护成本？"
+    "core_point": "nvm 是一个用 POSIX 兼容 bash 脚本实现的 Node.js 版本管理器，用于在同一台机器上安装、切换和清理多个 Node.js 版本。",
+    "deep_understanding": "nvm 以 shell 函数而非独立二进制形式工作，因此需要通过 source 加载并依赖 shell 环境生效。结合最近提交可见，它不仅要完成版本切换，还要处理安装锁、陈旧的锁清理、别名写入失败反馈以及 prune 时保留每个发布组最新完整安装等健壮性问题。这些设计说明版本管理工具的核心难点在于并发安全、状态一致性和资源清理。",
+    "use_cases": "适合在多个前端或 Node 项目需要不同 Node.js 版本时快速切换；也可用于 CI 或本地开发中固定项目 Node 版本、验证兼容性，并通过 nvm prune 清理旧版本以节省磁盘空间。",
+    "thinking_question": "如果你要设计一个 Node 版本管理工具的安装锁与清理策略，应如何平衡并发安装安全、失败恢复和避免误删仍被项目依赖的版本？"
   }
 }
