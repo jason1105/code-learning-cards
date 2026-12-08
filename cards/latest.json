@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-07",
-  "repo_name": "nvm-sh/nvm",
-  "repo_url": "https://github.com/nvm-sh/nvm",
-  "repo_description": "Node Version Manager - POSIX-compliant bash script to manage multiple active node.js versions.",
-  "language": "Shell",
-  "stars": 96401,
+  "date": "2026-12-08",
+  "repo_name": "PrimeIntellect-ai/prime-agent",
+  "repo_url": "https://github.com/PrimeIntellect-ai/prime-agent",
+  "repo_description": "A self-improving RLM agent for coding workflows and long-running autonomous tasks.",
+  "language": "Rust",
+  "stars": 23062,
   "card_content": {
-    "core_point": "nvm 是一个用 POSIX 兼容 bash 脚本实现的 Node.js 版本管理器，用于在同一台机器上安装、切换和清理多个 Node.js 版本。",
-    "deep_understanding": "nvm 以 shell 函数而非独立二进制形式工作，因此需要通过 source 加载并依赖 shell 环境生效。结合最近提交可见，它不仅要完成版本切换，还要处理安装锁、陈旧的锁清理、别名写入失败反馈以及 prune 时保留每个发布组最新完整安装等健壮性问题。这些设计说明版本管理工具的核心难点在于并发安全、状态一致性和资源清理。",
-    "use_cases": "适合在多个前端或 Node 项目需要不同 Node.js 版本时快速切换；也可用于 CI 或本地开发中固定项目 Node 版本、验证兼容性，并通过 nvm prune 清理旧版本以节省磁盘空间。",
-    "thinking_question": "如果你要设计一个 Node 版本管理工具的安装锁与清理策略，应如何平衡并发安装安全、失败恢复和避免误删仍被项目依赖的版本？"
+    "core_point": "一个可长期自主运行的编码 Agent，其核心竞争力不在于模型本身，而在于用 Rust 构建的「内核 + 守护进程 + 工厂」分层架构，把不确定的 LLM 行为约束成可重试、可观测、可复现的工程流水线。",
+    "deep_understanding": "从近期提交可以看出，团队把大量精力投入在可靠性工程而非新功能上：CLI 层为 HTTP 429/5xx 接入指数退避自动重试，守护进程按子任务粒度采集 token、工具调用与白板贡献遥测，工厂层则修复 foreach 输出必须按实例顺序绑定为列表的确定性问题。这说明在长时自主任务中，真正的难点是让每一次失败都可恢复、每一份开销都可归因、每一个并行分支的结果都可预期，而不是让 Agent「更聪明」。",
+    "use_cases": "适用于需要无人值守数小时的代码重构、批量仓库迁移、多子代理并行探索方案等场景；也可借鉴其遥测设计，为自建 Agent 系统加上按子任务维度的成本与工具调用审计，或用指数退避重试策略解决第三方 API 限流导致的流水线中断。",
+    "thinking_question": "当并行子代理的遥测采集本身失败或成为瓶颈时，你会选择阻塞主流程以保证数据完整，还是降级丢弃遥测以保证任务推进——这个取舍应该由什么信号来决定？"
   }
 }
