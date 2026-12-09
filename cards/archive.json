@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-09",
+    "repo_name": "pbakaus/impeccable",
+    "repo_url": "https://github.com/pbakaus/impeccable",
+    "repo_description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+    "language": "Rust",
+    "stars": 124571,
+    "card_content": {
+      "core_point": "「impeccable」把设计评审变成一套编码代理能听懂的动词汇——polish、bolder、critique、audit，让「做得好看点」这类模糊指令变成可执行、可复核的动作。",
+      "deep_understanding": "它本质上是一层「设计语义中间件」：代理负责写代码，而这套词汇负责约束产出的审美下限，目标是在 AI 生成的界面交付前拦住千篇一律的「AI 味」（AI slop）。从最近的提交看，工程侧同样在较真——Live 扩展默认进入浏览模式、在失焦/重新聚焦间保持状态，并在 URL 变更时硬关闭已暂停的标签页，说明「实时可视化反馈回路」是它的关键一环；同时把 Loop 0.2.7 的校验和钉死，体现对依赖供应链可复现性的重视。",
+      "use_cases": "① 用编码代理改前端时，先让它按 critique 做自我评审、再用 audit 出一份问题清单，最后用 polish/bolder 定向调整视觉层次；② 在提交前或 CI 中跑一次 audit，拦截模板化的紫色渐变卡片、无意义图标堆砌等常见 AI 套路；③ 借助浏览器扩展实时预览改动，失焦去查资料再回来，状态不丢失，保持评审节奏不中断。",
+      "thinking_question": "如果「AI slop」可以被 audit 自动检出，那判据应该来自可量化的规则（间距、对比度、层级），还是来自被固化下来的某种审美偏好？把品味写进工具，是抬高了整体下限，还是悄悄把多元风格收敛成了单一标准？"
+    }
+  },
+  {
     "date": "2026-12-08",
     "repo_name": "PrimeIntellect-ai/prime-agent",
     "repo_url": "https://github.com/PrimeIntellect-ai/prime-agent",
@@ -397,20 +411,6 @@
       "deep_understanding": "打包序列把多条变长样本拼成一条序列以减少 padding，但不同任务会使用二维、四维或因果/填充等不同 mask 形式，必须统一映射到样本边界。近期修复强调：mask 处理不仅要支持任意形式，还要通过测试保证 eager、batched、grouped 推理结果一致。这体现了模型定义框架对训练效率和注意力正确性的双重关注。",
       "use_cases": "适用于长文本、多轮对话、多文档的打包训练与推理，例如将多条短样本拼批以降低 padding 浪费，或在微调中混合不同长度样本并保持注意力隔离。",
       "thinking_question": "如果你要在一个 packed batch 中混合不同长度样本，你会如何设计 mask 与位置编码，既提升吞吐又确保模型不会跨样本注意力？"
-    }
-  },
-  {
-    "date": "2026-11-08",
-    "repo_name": "hesreallyhim/awesome-claude-code",
-    "repo_url": "https://github.com/hesreallyhim/awesome-claude-code",
-    "repo_description": "A hand-picked collection of the finest of resources for the most awesome of agents, Claude Code, the undisputed champion of coding companions, from the unstoppable team at Anthropic PBC (no affiliation). A delectable showcase of top tier skills, ambidextrous agents, scintillating status lines, top notch developer tooling, and also we have plugins",
-    "language": "Python",
-    "stars": 57522,
-    "card_content": {
-      "core_point": "awesome-claude-code 的核心价值不在代码本身，而在于“人工精选 + 自动化维护”的资源策展机制。",
-      "deep_understanding": "这类仓库虽然主要语言标为 Python，但本质是内容型项目——Python 脚本只是用来支撑数据抓取与渲染的辅助工具。从最近的提交可以看到，全部是 github-actions[bot] 自动更新 ticker 数据和 SVG 并带 [skip ci] 标记，说明它把“数据新鲜度”外包给了 CI 流水线，形成一种低成本、可持续的维护闭环。也正因如此，5.7 万 star 实际上是在为“可信的筛选结果”投票，而不是为代码投票。",
-      "use_cases": "需要快速了解 Claude Code 生态时，可以把它当作入口索引，按分类找 skills、agents、状态栏、插件等资源；团队做工具选型时可以借鉴它的分类维度和收录标准；工程上还可以把它的“定时任务 + 自动生成 SVG 数据看板”模式，迁移到自己项目的 README 活跃度展示中。",
-      "thinking_question": "如果让你维护一个同类清单，你会用什么标准决定一个资源“收录还是剔除”，又该如何防止清单随时间逐渐腐化，出现链接失效、排名被赞助影响等问题？"
     }
   }
 ]

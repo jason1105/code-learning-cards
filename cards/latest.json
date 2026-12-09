@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-08",
-  "repo_name": "PrimeIntellect-ai/prime-agent",
-  "repo_url": "https://github.com/PrimeIntellect-ai/prime-agent",
-  "repo_description": "A self-improving RLM agent for coding workflows and long-running autonomous tasks.",
+  "date": "2026-12-09",
+  "repo_name": "pbakaus/impeccable",
+  "repo_url": "https://github.com/pbakaus/impeccable",
+  "repo_description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
   "language": "Rust",
-  "stars": 23062,
+  "stars": 124571,
   "card_content": {
-    "core_point": "一个可长期自主运行的编码 Agent，其核心竞争力不在于模型本身，而在于用 Rust 构建的「内核 + 守护进程 + 工厂」分层架构，把不确定的 LLM 行为约束成可重试、可观测、可复现的工程流水线。",
-    "deep_understanding": "从近期提交可以看出，团队把大量精力投入在可靠性工程而非新功能上：CLI 层为 HTTP 429/5xx 接入指数退避自动重试，守护进程按子任务粒度采集 token、工具调用与白板贡献遥测，工厂层则修复 foreach 输出必须按实例顺序绑定为列表的确定性问题。这说明在长时自主任务中，真正的难点是让每一次失败都可恢复、每一份开销都可归因、每一个并行分支的结果都可预期，而不是让 Agent「更聪明」。",
-    "use_cases": "适用于需要无人值守数小时的代码重构、批量仓库迁移、多子代理并行探索方案等场景；也可借鉴其遥测设计，为自建 Agent 系统加上按子任务维度的成本与工具调用审计，或用指数退避重试策略解决第三方 API 限流导致的流水线中断。",
-    "thinking_question": "当并行子代理的遥测采集本身失败或成为瓶颈时，你会选择阻塞主流程以保证数据完整，还是降级丢弃遥测以保证任务推进——这个取舍应该由什么信号来决定？"
+    "core_point": "「impeccable」把设计评审变成一套编码代理能听懂的动词汇——polish、bolder、critique、audit，让「做得好看点」这类模糊指令变成可执行、可复核的动作。",
+    "deep_understanding": "它本质上是一层「设计语义中间件」：代理负责写代码，而这套词汇负责约束产出的审美下限，目标是在 AI 生成的界面交付前拦住千篇一律的「AI 味」（AI slop）。从最近的提交看，工程侧同样在较真——Live 扩展默认进入浏览模式、在失焦/重新聚焦间保持状态，并在 URL 变更时硬关闭已暂停的标签页，说明「实时可视化反馈回路」是它的关键一环；同时把 Loop 0.2.7 的校验和钉死，体现对依赖供应链可复现性的重视。",
+    "use_cases": "① 用编码代理改前端时，先让它按 critique 做自我评审、再用 audit 出一份问题清单，最后用 polish/bolder 定向调整视觉层次；② 在提交前或 CI 中跑一次 audit，拦截模板化的紫色渐变卡片、无意义图标堆砌等常见 AI 套路；③ 借助浏览器扩展实时预览改动，失焦去查资料再回来，状态不丢失，保持评审节奏不中断。",
+    "thinking_question": "如果「AI slop」可以被 audit 自动检出，那判据应该来自可量化的规则（间距、对比度、层级），还是来自被固化下来的某种审美偏好？把品味写进工具，是抬高了整体下限，还是悄悄把多元风格收敛成了单一标准？"
   }
 }
