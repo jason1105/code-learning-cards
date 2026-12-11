@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-09",
-  "repo_name": "pbakaus/impeccable",
-  "repo_url": "https://github.com/pbakaus/impeccable",
-  "repo_description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
-  "language": "Rust",
-  "stars": 124571,
+  "date": "2026-12-11",
+  "repo_name": "nvm-sh/nvm",
+  "repo_url": "https://github.com/nvm-sh/nvm",
+  "repo_description": "Node Version Manager - POSIX-compliant bash script to manage multiple active node.js versions.",
+  "language": "Shell",
+  "stars": 96312,
   "card_content": {
-    "core_point": "「impeccable」把设计评审变成一套编码代理能听懂的动词汇——polish、bolder、critique、audit，让「做得好看点」这类模糊指令变成可执行、可复核的动作。",
-    "deep_understanding": "它本质上是一层「设计语义中间件」：代理负责写代码，而这套词汇负责约束产出的审美下限，目标是在 AI 生成的界面交付前拦住千篇一律的「AI 味」（AI slop）。从最近的提交看，工程侧同样在较真——Live 扩展默认进入浏览模式、在失焦/重新聚焦间保持状态，并在 URL 变更时硬关闭已暂停的标签页，说明「实时可视化反馈回路」是它的关键一环；同时把 Loop 0.2.7 的校验和钉死，体现对依赖供应链可复现性的重视。",
-    "use_cases": "① 用编码代理改前端时，先让它按 critique 做自我评审、再用 audit 出一份问题清单，最后用 polish/bolder 定向调整视觉层次；② 在提交前或 CI 中跑一次 audit，拦截模板化的紫色渐变卡片、无意义图标堆砌等常见 AI 套路；③ 借助浏览器扩展实时预览改动，失焦去查资料再回来，状态不丢失，保持评审节奏不中断。",
-    "thinking_question": "如果「AI slop」可以被 audit 自动检出，那判据应该来自可量化的规则（间距、对比度、层级），还是来自被固化下来的某种审美偏好？把品味写进工具，是抬高了整体下限，还是悄悄把多元风格收敛成了单一标准？"
+    "core_point": "nvm 通过 POSIX 兼容的 Bash 脚本管理多个 Node.js 版本，并持续增强安装、并发锁与 npm 全局配置处理的健壮性。",
+    "deep_understanding": "近期修复重点包括检测 npmrc 中被引号或空白包裹的 prefix/globalconfig 键，以及复用等待锁期间已完成的安装、从不完整版本目录中恢复。这些改进说明版本管理器不仅要能切换 Node，还要正确处理 npm 全局路径、并发安装和异常中断后的可恢复性。对团队而言，环境初始化流程的幂等性和失败可诊断性同样关键。",
+    "use_cases": "适用于多项目并行开发时按目录切换 Node 版本、CI 中缓存并并发安装 Node、迁移 npm 全局包，以及排查因 npmrc 配置导致全局包安装到非预期路径的问题。",
+    "thinking_question": "如果你的团队需要在 CI 和本地开发中都稳定初始化 Node 环境，你会如何设计一个幂等、可恢复且能清晰报告 npm 全局包迁移失败的流程？"
   }
 }
