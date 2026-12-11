@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-11",
+    "repo_name": "nvm-sh/nvm",
+    "repo_url": "https://github.com/nvm-sh/nvm",
+    "repo_description": "Node Version Manager - POSIX-compliant bash script to manage multiple active node.js versions.",
+    "language": "Shell",
+    "stars": 96312,
+    "card_content": {
+      "core_point": "nvm 通过 POSIX 兼容的 Bash 脚本管理多个 Node.js 版本，并持续增强安装、并发锁与 npm 全局配置处理的健壮性。",
+      "deep_understanding": "近期修复重点包括检测 npmrc 中被引号或空白包裹的 prefix/globalconfig 键，以及复用等待锁期间已完成的安装、从不完整版本目录中恢复。这些改进说明版本管理器不仅要能切换 Node，还要正确处理 npm 全局路径、并发安装和异常中断后的可恢复性。对团队而言，环境初始化流程的幂等性和失败可诊断性同样关键。",
+      "use_cases": "适用于多项目并行开发时按目录切换 Node 版本、CI 中缓存并并发安装 Node、迁移 npm 全局包，以及排查因 npmrc 配置导致全局包安装到非预期路径的问题。",
+      "thinking_question": "如果你的团队需要在 CI 和本地开发中都稳定初始化 Node 环境，你会如何设计一个幂等、可恢复且能清晰报告 npm 全局包迁移失败的流程？"
+    }
+  },
+  {
     "date": "2026-12-09",
     "repo_name": "pbakaus/impeccable",
     "repo_url": "https://github.com/pbakaus/impeccable",
@@ -397,20 +411,6 @@
       "deep_understanding": "近期提交显示两条主线：连接治理上支持 own key 或 OMB_COMPOSIO_BROKER=off，让 connected-app 流量不经过托管服务；测试与运行环境上把 e2e 放到内存充足的 Cloud home，而不是测试 runner 的空闲内存，并处理同一时钟 tick 内的可见性问题。这体现了 Bot + VM 架构中安全边界、资源边界与时间边界的一致设计。",
       "use_cases": "适用于企业私有化/合规部署、BYOK 接入第三方 SaaS、隔离外部集成流量、在 CI 中用云上独立环境跑 Bot 端到端测试，以及需要可复现时序的 VM 工具调用场景。",
       "thinking_question": "当 Bot 同时调用外部 SaaS 和本地 VM 工具时，你会如何设计连接策略与资源/时钟隔离，既保证敏感流量不经过托管服务，又让端到端测试稳定可复现？"
-    }
-  },
-  {
-    "date": "2026-11-09",
-    "repo_name": "huggingface/transformers",
-    "repo_url": "https://github.com/huggingface/transformers",
-    "repo_description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. ",
-    "language": "Python",
-    "stars": 168690,
-    "card_content": {
-      "core_point": "今日知识点：在 Transformers 的打包序列训练中，要保证任意形式的注意力 mask 与 packed sequence 语义一致，避免跨样本注意力泄漏。",
-      "deep_understanding": "打包序列把多条变长样本拼成一条序列以减少 padding，但不同任务会使用二维、四维或因果/填充等不同 mask 形式，必须统一映射到样本边界。近期修复强调：mask 处理不仅要支持任意形式，还要通过测试保证 eager、batched、grouped 推理结果一致。这体现了模型定义框架对训练效率和注意力正确性的双重关注。",
-      "use_cases": "适用于长文本、多轮对话、多文档的打包训练与推理，例如将多条短样本拼批以降低 padding 浪费，或在微调中混合不同长度样本并保持注意力隔离。",
-      "thinking_question": "如果你要在一个 packed batch 中混合不同长度样本，你会如何设计 mask 与位置编码，既提升吞吐又确保模型不会跨样本注意力？"
     }
   }
 ]
