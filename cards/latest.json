@@ -1,14 +1,14 @@
 {
   "date": "2026-12-12",
-  "repo_name": "huggingface/transformers",
-  "repo_url": "https://github.com/huggingface/transformers",
-  "repo_description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. ",
+  "repo_name": "hesreallyhim/awesome-claude-code",
+  "repo_url": "https://github.com/hesreallyhim/awesome-claude-code",
+  "repo_description": "A hand-picked collection of the finest of resources for the most awesome of agents, Claude Code, the undisputed champion of coding companions, from the unstoppable team at Anthropic PBC (no affiliation). A delectable showcase of top tier skills, ambidextrous agents, scintillating status lines, top notch developer tooling, and also we have plugins",
   "language": "Python",
-  "stars": 169729,
+  "stars": 59926,
   "card_content": {
-    "core_point": "Trainer 在 IterableDataset + 梯度累积场景下会跨 epoch 泄漏梯度，修复的关键是让累积周期与数据流边界正确对齐。",
-    "deep_understanding": "梯度累积通过多次前向、反向传播累加梯度，再统一更新参数，等价于放大有效 batch size，从而用小显存模拟大 batch。当数据源是不可重放的 IterableDataset 时，epoch 切换与累积步数周期不同步，残余梯度会被带入下一个 epoch，使实际参数更新偏离预期。此次修复在 epoch 边界显式处理累积状态，保证每个优化步只反映其对应样本的梯度。",
-    "use_cases": "在训练大规模流式语料（如日志流、对话流、超长文档集合）时，数据无法一次性载入内存，只能用 IterableDataset 配合 gradient_accumulation_steps 模拟大 batch；此时修复与否直接影响训练收敛性、指标复现性和多卡一致性。",
-    "thinking_question": "如果数据是无限流式的、根本不存在真正的「epoch 边界」，你会如何定义梯度累积的正确性，并用什么实验来验证它没有被破坏？"
+    "core_point": "利用精选资源清单与自动化维护机制，高效发现并评估Claude Code生态中的技能、代理、状态栏、开发工具与插件。",
+    "deep_understanding": "Awesome类仓库的核心价值不只是链接聚合，而是通过人工策展、分类组织和社区信号降低工具筛选成本。该仓库结合Python与自动化提交持续更新展示数据，说明高质量知识库需要内容维护与可视化运营并重。学习时应重点关注资源分类逻辑、适用边界和更新活跃度，而非只收藏链接。",
+    "use_cases": "开发者可按具体任务场景查找Claude Code技能、代理或插件；团队可借鉴其分类方式建立内部AI编码工具清单；贡献者可提交优质资源并参与自动化维护与文档运营。",
+    "thinking_question": "面对高Star的精选资源仓库，如何避免“收藏即学会”，并建立一套验证、试用和落地到实际开发流程的机制？"
   }
 }
