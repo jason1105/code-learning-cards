@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-11",
-  "repo_name": "nvm-sh/nvm",
-  "repo_url": "https://github.com/nvm-sh/nvm",
-  "repo_description": "Node Version Manager - POSIX-compliant bash script to manage multiple active node.js versions.",
-  "language": "Shell",
-  "stars": 96312,
+  "date": "2026-12-12",
+  "repo_name": "huggingface/transformers",
+  "repo_url": "https://github.com/huggingface/transformers",
+  "repo_description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. ",
+  "language": "Python",
+  "stars": 169729,
   "card_content": {
-    "core_point": "nvm 通过 POSIX 兼容的 Bash 脚本管理多个 Node.js 版本，并持续增强安装、并发锁与 npm 全局配置处理的健壮性。",
-    "deep_understanding": "近期修复重点包括检测 npmrc 中被引号或空白包裹的 prefix/globalconfig 键，以及复用等待锁期间已完成的安装、从不完整版本目录中恢复。这些改进说明版本管理器不仅要能切换 Node，还要正确处理 npm 全局路径、并发安装和异常中断后的可恢复性。对团队而言，环境初始化流程的幂等性和失败可诊断性同样关键。",
-    "use_cases": "适用于多项目并行开发时按目录切换 Node 版本、CI 中缓存并并发安装 Node、迁移 npm 全局包，以及排查因 npmrc 配置导致全局包安装到非预期路径的问题。",
-    "thinking_question": "如果你的团队需要在 CI 和本地开发中都稳定初始化 Node 环境，你会如何设计一个幂等、可恢复且能清晰报告 npm 全局包迁移失败的流程？"
+    "core_point": "Trainer 在 IterableDataset + 梯度累积场景下会跨 epoch 泄漏梯度，修复的关键是让累积周期与数据流边界正确对齐。",
+    "deep_understanding": "梯度累积通过多次前向、反向传播累加梯度，再统一更新参数，等价于放大有效 batch size，从而用小显存模拟大 batch。当数据源是不可重放的 IterableDataset 时，epoch 切换与累积步数周期不同步，残余梯度会被带入下一个 epoch，使实际参数更新偏离预期。此次修复在 epoch 边界显式处理累积状态，保证每个优化步只反映其对应样本的梯度。",
+    "use_cases": "在训练大规模流式语料（如日志流、对话流、超长文档集合）时，数据无法一次性载入内存，只能用 IterableDataset 配合 gradient_accumulation_steps 模拟大 batch；此时修复与否直接影响训练收敛性、指标复现性和多卡一致性。",
+    "thinking_question": "如果数据是无限流式的、根本不存在真正的「epoch 边界」，你会如何定义梯度累积的正确性，并用什么实验来验证它没有被破坏？"
   }
 }
