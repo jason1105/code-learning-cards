@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-12",
-  "repo_name": "hesreallyhim/awesome-claude-code",
-  "repo_url": "https://github.com/hesreallyhim/awesome-claude-code",
-  "repo_description": "A hand-picked collection of the finest of resources for the most awesome of agents, Claude Code, the undisputed champion of coding companions, from the unstoppable team at Anthropic PBC (no affiliation). A delectable showcase of top tier skills, ambidextrous agents, scintillating status lines, top notch developer tooling, and also we have plugins",
-  "language": "Python",
-  "stars": 59926,
+  "date": "2026-12-13",
+  "repo_name": "mrdoob/three.js",
+  "repo_url": "https://github.com/mrdoob/three.js",
+  "repo_description": "JavaScript 3D Library.",
+  "language": "JavaScript",
+  "stars": 121080,
   "card_content": {
-    "core_point": "利用精选资源清单与自动化维护机制，高效发现并评估Claude Code生态中的技能、代理、状态栏、开发工具与插件。",
-    "deep_understanding": "Awesome类仓库的核心价值不只是链接聚合，而是通过人工策展、分类组织和社区信号降低工具筛选成本。该仓库结合Python与自动化提交持续更新展示数据，说明高质量知识库需要内容维护与可视化运营并重。学习时应重点关注资源分类逻辑、适用边界和更新活跃度，而非只收藏链接。",
-    "use_cases": "开发者可按具体任务场景查找Claude Code技能、代理或插件；团队可借鉴其分类方式建立内部AI编码工具清单；贡献者可提交优质资源并参与自动化维护与文档运营。",
-    "thinking_question": "面对高Star的精选资源仓库，如何避免“收藏即学会”，并建立一套验证、试用和落地到实际开发流程的机制？"
+    "core_point": "Three.js WebGPU 渲染器通过缓存已查找的渲染管线，避免同一配置在首次使用后重复进行 pipeline lookup，从而降低 CPU 开销。",
+    "deep_understanding": "在 WebGPU 中，渲染管线由着色器、混合、深度模板等多种状态共同决定，查找或创建管线通常成本较高。此次优化在首次使用后复用缓存结果，使后续相同配置的对象直接命中缓存，减少冗余查找和潜在对象分配。对于包含大量共享材质或渲染状态的场景，这类缓存能显著改善每帧提交阶段的稳定性。",
+    "use_cases": "适用于 WebGPU 实时 3D 应用、复杂场景中大量对象共享材质与渲染状态、编辑器/查看器中的高频交互渲染，以及需要降低 CPU 端渲染提交开销的性能优化场景。",
+    "thinking_question": "当材质与渲染状态组合非常多、导致管线缓存键数量膨胀时，应该如何设计缓存键、容量上限与失效策略，在命中率和内存占用之间取得平衡？"
   }
 }
