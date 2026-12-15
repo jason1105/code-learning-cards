@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-15",
+    "repo_name": "pbakaus/impeccable",
+    "repo_url": "https://github.com/pbakaus/impeccable",
+    "repo_description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+    "language": "Rust",
+    "stars": 126614,
+    "card_content": {
+      "core_point": "impeccable 把\"设计品味\"编码成一套可执行的词汇表（polish、bolder、critique、audit），让编码 Agent 在生成 UI 时按统一标准工作，而不是凭随机审美发挥。",
+      "deep_understanding": "它不是一个组件库，而是夹在你与编码 Agent 之间的\"设计语言层\"：用动词化的指令原语把模糊的\"更好看\"翻译成可执行动作——polish 做精修、bolder 加视觉力度、critique 做对抗式评审、audit 做规则审计。分布式形态上，它是一个 Rust 编写的 CLI，便于跨平台分发并与多种 Agent Harness（如命令行代理、IDE 插件）集成，从提交记录中的 per-harness loop line、live/steer、status plan tier 也能看出它在做多 Harness 适配、实时转向与分级状态管理。",
+      "use_cases": "1）团队用 AI 生成前端组件后，接入 audit 与 critique 做上线前的质量守门，专门拦截\"AI slop\"（模板化、廉价感、配色杂乱）。2）把设计规范沉淀为团队共享词汇表，让不同成员调用同一套指令，保证 Agent 产出的风格一致。3）在 CI 流水线或本地钩子里跑一遍检查，把审美与可访问性规则变成可回归的门禁。",
+      "thinking_question": "在你当前的团队里，\"设计不错\"这句话能被拆成几条 Agent 可以照着执行的具体指令？如果不能，你会先写哪三条？"
+    }
+  },
+  {
     "date": "2026-12-13",
     "repo_name": "mrdoob/three.js",
     "repo_url": "https://github.com/mrdoob/three.js",
@@ -397,20 +411,6 @@
       "deep_understanding": "这个仓库的名字与用户名同名，即 BEPb/BEPb；GitHub 会把它的 README.md 渲染成个人主页，所以它本质上是主页配置仓库。它的提交历史中反复出现由 github-actions[bot] 完成的 metrics 更新和 generated 提交，说明存在一条由 schedule 或 workflow_dispatch 触发的流水线：先抓取统计数据，再生成 SVG 或 Markdown，然后自动 commit/push，最后触发主页重新渲染。这条流程的关键价值在于把持续变化的数据源做成持续更新的展示层，让维护成本趋近于零；但这也意味着主页展示效果强依赖于定时任务的稳定运行。",
       "use_cases": "一是个人主页自动展示贡献热力图、语言分布、Star 趋势等指标；二是团队或开源项目用定时工作流更新 README 中的徽章、测试覆盖率、依赖版本和下载量；三是把外部数据（博客最新文章、天气、待办进度）定期写入静态仓库，做成轻量的个人看板。",
       "thinking_question": "如果某天 metrics 工作流因权限过期或 API 限流而失败，主页数据就会停止更新；你会如何设计监控告警和降级方案，让主页在自动化失效时仍能展示有用的信息？"
-    }
-  },
-  {
-    "date": "2026-11-13",
-    "repo_name": "huggingface/transformers",
-    "repo_url": "https://github.com/huggingface/transformers",
-    "repo_description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. ",
-    "language": "Python",
-    "stars": 168946,
-    "card_content": {
-      "core_point": "Transformers 通过统一的模型定义与缓存机制，支撑文本、视觉、音频和多模态模型的推理与训练。",
-      "deep_understanding": "近期将 past_key_values/cache_params 统一重命名为 cache，说明框架正在收敛生成式推理中的缓存接口，降低历史命名分裂带来的迁移成本。同时，加载 Hub 上的 Flash Attention、MPS RMSNorm 等优化内核前会先检查支持性，体现“统一抽象 + 后端优化”并重的设计思路。理解模型配置、缓存和硬件内核之间的关系，有助于排查推理性能与兼容性问题。",
-      "use_cases": "使用 AutoModel、Trainer 或多模态模型进行微调与推理；在长上下文生成中管理 KV cache；部署 Flash Attention、MPS 等加速内核时进行兼容性检查；迁移旧版生成代码到新缓存接口。",
-      "thinking_question": "当框架统一缓存接口并持续引入硬件优化内核时，如何设计兼容层，使旧模型、第三方自定义模型和新版推理代码都能平稳共存？"
     }
   }
 ]
