@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-13",
-  "repo_name": "mrdoob/three.js",
-  "repo_url": "https://github.com/mrdoob/three.js",
-  "repo_description": "JavaScript 3D Library.",
-  "language": "JavaScript",
-  "stars": 121080,
+  "date": "2026-12-15",
+  "repo_name": "pbakaus/impeccable",
+  "repo_url": "https://github.com/pbakaus/impeccable",
+  "repo_description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+  "language": "Rust",
+  "stars": 126614,
   "card_content": {
-    "core_point": "Three.js WebGPU 渲染器通过缓存已查找的渲染管线，避免同一配置在首次使用后重复进行 pipeline lookup，从而降低 CPU 开销。",
-    "deep_understanding": "在 WebGPU 中，渲染管线由着色器、混合、深度模板等多种状态共同决定，查找或创建管线通常成本较高。此次优化在首次使用后复用缓存结果，使后续相同配置的对象直接命中缓存，减少冗余查找和潜在对象分配。对于包含大量共享材质或渲染状态的场景，这类缓存能显著改善每帧提交阶段的稳定性。",
-    "use_cases": "适用于 WebGPU 实时 3D 应用、复杂场景中大量对象共享材质与渲染状态、编辑器/查看器中的高频交互渲染，以及需要降低 CPU 端渲染提交开销的性能优化场景。",
-    "thinking_question": "当材质与渲染状态组合非常多、导致管线缓存键数量膨胀时，应该如何设计缓存键、容量上限与失效策略，在命中率和内存占用之间取得平衡？"
+    "core_point": "impeccable 把\"设计品味\"编码成一套可执行的词汇表（polish、bolder、critique、audit），让编码 Agent 在生成 UI 时按统一标准工作，而不是凭随机审美发挥。",
+    "deep_understanding": "它不是一个组件库，而是夹在你与编码 Agent 之间的\"设计语言层\"：用动词化的指令原语把模糊的\"更好看\"翻译成可执行动作——polish 做精修、bolder 加视觉力度、critique 做对抗式评审、audit 做规则审计。分布式形态上，它是一个 Rust 编写的 CLI，便于跨平台分发并与多种 Agent Harness（如命令行代理、IDE 插件）集成，从提交记录中的 per-harness loop line、live/steer、status plan tier 也能看出它在做多 Harness 适配、实时转向与分级状态管理。",
+    "use_cases": "1）团队用 AI 生成前端组件后，接入 audit 与 critique 做上线前的质量守门，专门拦截\"AI slop\"（模板化、廉价感、配色杂乱）。2）把设计规范沉淀为团队共享词汇表，让不同成员调用同一套指令，保证 Agent 产出的风格一致。3）在 CI 流水线或本地钩子里跑一遍检查，把审美与可访问性规则变成可回归的门禁。",
+    "thinking_question": "在你当前的团队里，\"设计不错\"这句话能被拆成几条 Agent 可以照着执行的具体指令？如果不能，你会先写哪三条？"
   }
 }
