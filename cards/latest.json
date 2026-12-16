@@ -1,14 +1,14 @@
 {
   "date": "2026-12-16",
-  "repo_name": "garrytan/gstack",
-  "repo_url": "https://github.com/garrytan/gstack",
-  "repo_description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+  "repo_name": "TriliumNext/Trilium",
+  "repo_url": "https://github.com/TriliumNext/Trilium",
+  "repo_description": "Build your personal knowledge base with Trilium Notes",
   "language": "TypeScript",
-  "stars": 144230,
+  "stars": 39514,
   "card_content": {
-    "core_point": "gstack 的核心命题是为「Agent 写的代码」建立可验证的信任链——把评审清单、QA、破坏性命令防护和自带证据的 PR 串成一条可审计的流水线。",
-    "deep_understanding": "从最近的提交可以看出，它不只做「让 Agent 改代码」，而是在做「让 Agent 的改动可被证明是对的」：评审清单被内联输出（inline checklist）以保证每次评审标准一致，review-convergence 评估器用纯函数判断评审是否收敛，并先以只读影子遥测（shadow telemetry）观察而不影响主流程。同时还有 capy-review-pass 的解析修复、外部 host skill 渲染时保留绝对安装路径等细节，说明这是一套面向 Claude Code 等编码 Agent 的工程化「护栏 + 证据」基础设施，而非单纯的提示词集合。",
-    "use_cases": "1) 团队在 CI 中接入 destructive-command guard，拦截 Agent 误执行的 rm -rf、force push、drop table 等不可逆操作；2) PR 模板自动附带评审清单执行结果与 QA 证据，让人类 reviewer 只需验证结论而非重跑流程；3) 用 review-convergence 的影子遥测先离线度量「评审几轮才收敛」，再决定是否把门禁从告警升级为阻断。",
-    "thinking_question": "如果你要给「Agent 代码可信度」设计一个可量化的收敛指标，你会用评审轮次、必改项清零率，还是证据覆盖率？当指标被优化时，它会不会反而诱导 Agent 生成「看起来已审查」的空洞证据？"
+    "core_point": "像 Trilium 这样的大型 TypeScript 桌面应用，会把“构建可复现性”当作基础设施来治理：用 Nix flake 固定 Electron 版本，用 pnpm lockfile 精确锁定依赖，并由机器人逐个提交依赖升级 PR。",
+    "deep_understanding": "Electron 大版本更新往往伴随 Chromium 与 Node API 的变化，因此在 flake 里固定版本，可以确保开发者本地、CI 与发布产物运行在同一套运行时上，消除“本地能跑、线上却出问题”这类环境差异。与此同时，pnpm 的 lockfile 加上自动化的依赖升级 PR，让升级变成小步、可审查、可回滚的变更，避免一次性跨多个版本升级带来的风险。二者合起来说明：依赖是需要显式声明并持续验证的约定，而不是装上就行。",
+    "use_cases": "适合团队协作的跨平台桌面应用、需要长期维护的 LTS 分支、开源项目在接收大量外部贡献时保持环境一致，以及 CI 难以复现构建失败时的排查与治理；也可作为自建项目引入依赖更新机器人与版本固定策略的参考模板。",
+    "thinking_question": "如果你维护的项目需要把 Electron 或某个核心依赖跨两个大版本升级，你会如何设计灰度发布与回滚方案，让固定版本（pin）既能保持稳定，又不会阻碍技术演进？"
   }
 }
