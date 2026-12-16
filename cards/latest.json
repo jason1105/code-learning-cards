@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-15",
-  "repo_name": "pbakaus/impeccable",
-  "repo_url": "https://github.com/pbakaus/impeccable",
-  "repo_description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
-  "language": "Rust",
-  "stars": 126614,
+  "date": "2026-12-16",
+  "repo_name": "garrytan/gstack",
+  "repo_url": "https://github.com/garrytan/gstack",
+  "repo_description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+  "language": "TypeScript",
+  "stars": 144230,
   "card_content": {
-    "core_point": "impeccable 把\"设计品味\"编码成一套可执行的词汇表（polish、bolder、critique、audit），让编码 Agent 在生成 UI 时按统一标准工作，而不是凭随机审美发挥。",
-    "deep_understanding": "它不是一个组件库，而是夹在你与编码 Agent 之间的\"设计语言层\"：用动词化的指令原语把模糊的\"更好看\"翻译成可执行动作——polish 做精修、bolder 加视觉力度、critique 做对抗式评审、audit 做规则审计。分布式形态上，它是一个 Rust 编写的 CLI，便于跨平台分发并与多种 Agent Harness（如命令行代理、IDE 插件）集成，从提交记录中的 per-harness loop line、live/steer、status plan tier 也能看出它在做多 Harness 适配、实时转向与分级状态管理。",
-    "use_cases": "1）团队用 AI 生成前端组件后，接入 audit 与 critique 做上线前的质量守门，专门拦截\"AI slop\"（模板化、廉价感、配色杂乱）。2）把设计规范沉淀为团队共享词汇表，让不同成员调用同一套指令，保证 Agent 产出的风格一致。3）在 CI 流水线或本地钩子里跑一遍检查，把审美与可访问性规则变成可回归的门禁。",
-    "thinking_question": "在你当前的团队里，\"设计不错\"这句话能被拆成几条 Agent 可以照着执行的具体指令？如果不能，你会先写哪三条？"
+    "core_point": "gstack 的核心命题是为「Agent 写的代码」建立可验证的信任链——把评审清单、QA、破坏性命令防护和自带证据的 PR 串成一条可审计的流水线。",
+    "deep_understanding": "从最近的提交可以看出，它不只做「让 Agent 改代码」，而是在做「让 Agent 的改动可被证明是对的」：评审清单被内联输出（inline checklist）以保证每次评审标准一致，review-convergence 评估器用纯函数判断评审是否收敛，并先以只读影子遥测（shadow telemetry）观察而不影响主流程。同时还有 capy-review-pass 的解析修复、外部 host skill 渲染时保留绝对安装路径等细节，说明这是一套面向 Claude Code 等编码 Agent 的工程化「护栏 + 证据」基础设施，而非单纯的提示词集合。",
+    "use_cases": "1) 团队在 CI 中接入 destructive-command guard，拦截 Agent 误执行的 rm -rf、force push、drop table 等不可逆操作；2) PR 模板自动附带评审清单执行结果与 QA 证据，让人类 reviewer 只需验证结论而非重跑流程；3) 用 review-convergence 的影子遥测先离线度量「评审几轮才收敛」，再决定是否把门禁从告警升级为阻断。",
+    "thinking_question": "如果你要给「Agent 代码可信度」设计一个可量化的收敛指标，你会用评审轮次、必改项清零率，还是证据覆盖率？当指标被优化时，它会不会反而诱导 Agent 生成「看起来已审查」的空洞证据？"
   }
 }
