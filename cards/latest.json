@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-16",
-  "repo_name": "TriliumNext/Trilium",
-  "repo_url": "https://github.com/TriliumNext/Trilium",
-  "repo_description": "Build your personal knowledge base with Trilium Notes",
-  "language": "TypeScript",
-  "stars": 39514,
+  "date": "2026-12-17",
+  "repo_name": "actix/actix-web",
+  "repo_url": "https://github.com/actix/actix-web",
+  "repo_description": "Actix Web is a powerful, pragmatic, and extremely fast web framework for Rust.",
+  "language": "Rust",
+  "stars": 25039,
   "card_content": {
-    "core_point": "像 Trilium 这样的大型 TypeScript 桌面应用，会把“构建可复现性”当作基础设施来治理：用 Nix flake 固定 Electron 版本，用 pnpm lockfile 精确锁定依赖，并由机器人逐个提交依赖升级 PR。",
-    "deep_understanding": "Electron 大版本更新往往伴随 Chromium 与 Node API 的变化，因此在 flake 里固定版本，可以确保开发者本地、CI 与发布产物运行在同一套运行时上，消除“本地能跑、线上却出问题”这类环境差异。与此同时，pnpm 的 lockfile 加上自动化的依赖升级 PR，让升级变成小步、可审查、可回滚的变更，避免一次性跨多个版本升级带来的风险。二者合起来说明：依赖是需要显式声明并持续验证的约定，而不是装上就行。",
-    "use_cases": "适合团队协作的跨平台桌面应用、需要长期维护的 LTS 分支、开源项目在接收大量外部贡献时保持环境一致，以及 CI 难以复现构建失败时的排查与治理；也可作为自建项目引入依赖更新机器人与版本固定策略的参考模板。",
-    "thinking_question": "如果你维护的项目需要把 Electron 或某个核心依赖跨两个大版本升级，你会如何设计灰度发布与回滚方案，让固定版本（pin）既能保持稳定，又不会阻碍技术演进？"
+    "core_point": "actix-web 4.24.0 修复了文件服务在尾斜杠重定向时丢失查询串的问题：重定向的 Location 必须完整保留原始 ?query 参数。",
+    "deep_understanding": "当请求 /static/dir?page=2 命中目录但缺少尾斜杠时，框架会重定向到 /static/dir/?page=2；由于 HTTP 重定向只依赖 Location 响应头，若实现仅用路径字符串拼接，查询参数就会被静默丢弃，导致下游分页、签名参数或缓存键失效。这次修复属于 actix-files 层的细节处理，也体现了良好的框架设计原则：重定向应基于原始 URI 完整重建，而非简单的字符串拼凑；同时搭配 4.24.0 与 actix-http 3.23.1（空闲 worker 停止日期缓存定时器）这类性能与正确性改进，说明成熟框架的迭代重点往往在这种边界行为上。",
+    "use_cases": "静态资源服务带版本号或 cache-busting 参数（如 /assets/app.js?v=1.2.3）、带 token 与过期时间的签名下载链接、目录式路由的 SPA 或文档站点保留查询参数、以及 CDN 与反向代理后的路径重写场景；这些都是重定向丢失 query 会直接引发线上问题的典型场景。",
+    "thinking_question": "如果重定向需要同时处理绝对 URL、反向代理前缀（X-Forwarded-Prefix）、已经百分号编码的查询串以及防止开放重定向，你会如何设计 URI 重建与校验流程，避免重复编码和注入风险？"
   }
 }
