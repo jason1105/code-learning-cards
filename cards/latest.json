@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-18",
-  "repo_name": "dbeaver/dbeaver",
-  "repo_url": "https://github.com/dbeaver/dbeaver",
-  "repo_description": "Free universal database tool and SQL client",
-  "language": "Java",
-  "stars": 52728,
+  "date": "2026-12-19",
+  "repo_name": "TriliumNext/Trilium",
+  "repo_url": "https://github.com/TriliumNext/Trilium",
+  "repo_description": "Build your personal knowledge base with Trilium Notes",
+  "language": "TypeScript",
+  "stars": 39548,
   "card_content": {
-    "core_point": "DBeaver 采用 Argon2id 作为凭据存储的默认密码哈希算法，而不是简单的 MD5/SHA 或可逆加密。",
-    "deep_understanding": "Argon2id 是一种内存硬（memory-hard）的密钥派生函数（KDF），它把密码与随机 salt 一起送入需要消耗大量内存和 CPU 的计算中，并可通过时间、内存、并行度三个参数调节强度；其中 id 变体混合了 Argon2i 对侧信道攻击的抵抗力与 Argon2d 对 GPU/ASIC 并行破解的抵抗力，因此更均衡、更抗暴力破解。对于本地工具而言，这意味着即使攻击者拿到了 DBeaver 的配置目录，离线破解密码的成本也会被显著提高；并且正确的设计必须配合每个凭据独立的 salt 与版本标记，以支持将来平滑升级参数。",
-    "use_cases": "你在 DBeaver 中保存几十个生产库、测试库连接密码时，登录凭据会以 Argon2id 派生结果写入本地安全存储；同样思路适用于自研客户端保存 SSH 私钥口令、API Token、本地加密笔记主密码等场景。做安全审计时，可以用它判断一个桌面应用的凭据存储是否采用了合适的、可调参的哈希方案，而不是明文或简单基64编码。",
-    "thinking_question": "Argon2id 的参数越高越安全，但数据库工具每次启动都要解锁大量已保存的凭据——你会如何在这两者之间做权衡？如果用户升级到新参数后无法回退到旧版本读取凭据，你会在版本兼容和迁移策略上怎么设计？"
+    "core_point": "Trilium 正沿着“插件化扩展 + 编辑器稳定性”两条主线，让个人知识库既具备可扩展性，也保持可靠性。",
+    "deep_understanding": "从最近提交看，Trilium 一方面把 Draw.io 图表转换为原生笔记、自动链接等能力以插件形式接入，并对这些插件补充测试、纳入覆盖率门槛，说明其架构正走向“核心精简、能力外挂”的扩展模型；另一方面修复粘贴表格时因 content-sized/max-content 宽度导致的编辑器卡死问题，反映出富文本编辑器中布局计算与性能边界是常见的工程难题。TypeScript 的主语言选择，也让这些插件接口与编辑器逻辑能共享类型约束，降低扩展开发出错率。",
+    "use_cases": "适合正在构建个人知识库或笔记应用的开发者：学习如何设计插件 API，并通过测试覆盖率门槛保障第三方扩展质量；也适合前端工程师参考富文本编辑器在粘贴外部 HTML、处理表格自适应宽度时的性能优化思路。",
+    "thinking_question": "如果要为笔记应用设计插件系统，你会如何权衡 API 的开放程度与稳定性：哪些能力应该暴露给插件，哪些必须由核心严格管控？"
   }
 }
