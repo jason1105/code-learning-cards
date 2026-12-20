@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "repo_name": "TriliumNext/Trilium",
   "repo_url": "https://github.com/TriliumNext/Trilium",
   "repo_description": "Build your personal knowledge base with Trilium Notes",
   "language": "TypeScript",
-  "stars": 39548,
+  "stars": 39566,
   "card_content": {
-    "core_point": "Trilium 正沿着“插件化扩展 + 编辑器稳定性”两条主线，让个人知识库既具备可扩展性，也保持可靠性。",
-    "deep_understanding": "从最近提交看，Trilium 一方面把 Draw.io 图表转换为原生笔记、自动链接等能力以插件形式接入，并对这些插件补充测试、纳入覆盖率门槛，说明其架构正走向“核心精简、能力外挂”的扩展模型；另一方面修复粘贴表格时因 content-sized/max-content 宽度导致的编辑器卡死问题，反映出富文本编辑器中布局计算与性能边界是常见的工程难题。TypeScript 的主语言选择，也让这些插件接口与编辑器逻辑能共享类型约束，降低扩展开发出错率。",
-    "use_cases": "适合正在构建个人知识库或笔记应用的开发者：学习如何设计插件 API，并通过测试覆盖率门槛保障第三方扩展质量；也适合前端工程师参考富文本编辑器在粘贴外部 HTML、处理表格自适应宽度时的性能优化思路。",
-    "thinking_question": "如果要为笔记应用设计插件系统，你会如何权衡 API 的开放程度与稳定性：哪些能力应该暴露给插件，哪些必须由核心严格管控？"
+    "core_point": "Trilium 是用 TypeScript 构建的个人知识库应用；它近期的提交几乎都是依赖更新，这直观展示了成熟开源项目如何通过自动化依赖更新来维持长期可维护性。",
+    "deep_understanding": "提交中的 codemirror、ckeditor 和 highlight.js 是该应用编辑器与语法高亮的核心依赖，它们直接决定笔记编辑体验，因此需要持续跟进版本。由 Renovate 机器人批量提交 PR、由维护者处理合并冲突（如 tmp-merge-cm），体现了依赖升级要分小批、持续进行，而不是积压后一次性大版本跃迁；否则风险会集中爆发。这也说明在大型前端项目中，“维护性”本身就是一项和功能同等重要的工程能力。",
+    "use_cases": "个人知识管理：用 Trilium 搭建带层级结构的笔记与知识库并自托管；工程实践：在自己的仓库中配置 Renovate/Dependabot，并设计依赖更新的分组、自动合并与回归测试流水线；面试或架构评审中讨论「依赖治理与升级策略」。",
+    "thinking_question": "如果你的项目依赖自动更新 PR 频繁失败或产生大量合并冲突，你会如何设计依赖更新的分组策略、CI 门禁与灰度发布节奏，来平衡“及时跟进安全更新”和“主干稳定优先”？"
   }
 }
