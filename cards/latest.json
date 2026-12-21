@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-20",
-  "repo_name": "TriliumNext/Trilium",
-  "repo_url": "https://github.com/TriliumNext/Trilium",
-  "repo_description": "Build your personal knowledge base with Trilium Notes",
-  "language": "TypeScript",
-  "stars": 39566,
+  "date": "2026-12-21",
+  "repo_name": "notepad-plus-plus/notepad-plus-plus",
+  "repo_url": "https://github.com/notepad-plus-plus/notepad-plus-plus",
+  "repo_description": "Notepad++ official repository",
+  "language": "C++",
+  "stars": 30211,
   "card_content": {
-    "core_point": "Trilium 是用 TypeScript 构建的个人知识库应用；它近期的提交几乎都是依赖更新，这直观展示了成熟开源项目如何通过自动化依赖更新来维持长期可维护性。",
-    "deep_understanding": "提交中的 codemirror、ckeditor 和 highlight.js 是该应用编辑器与语法高亮的核心依赖，它们直接决定笔记编辑体验，因此需要持续跟进版本。由 Renovate 机器人批量提交 PR、由维护者处理合并冲突（如 tmp-merge-cm），体现了依赖升级要分小批、持续进行，而不是积压后一次性大版本跃迁；否则风险会集中爆发。这也说明在大型前端项目中，“维护性”本身就是一项和功能同等重要的工程能力。",
-    "use_cases": "个人知识管理：用 Trilium 搭建带层级结构的笔记与知识库并自托管；工程实践：在自己的仓库中配置 Renovate/Dependabot，并设计依赖更新的分组、自动合并与回归测试流水线；面试或架构评审中讨论「依赖治理与升级策略」。",
-    "thinking_question": "如果你的项目依赖自动更新 PR 频繁失败或产生大量合并冲突，你会如何设计依赖更新的分组策略、CI 门禁与灰度发布节奏，来平衡“及时跟进安全更新”和“主干稳定优先”？"
+    "core_point": "该仓库近期提交几乎全部是各语言 XML 翻译文件的更新，体现了通过“资源与代码分离”实现软件国际化（i18n）与社区协作本地化（l10n）的典型工程模式。",
+    "deep_understanding": "Notepad++ 把界面字符串抽离为每种语言一个独立的 XML 资源文件，C++ 核心代码只按字符串 ID 去读取，因此翻译者只需编辑 XML 就能参与贡献，无需理解或编译整个 C++ 工程，翻译更新也不必等待代码发版。这种解耦大幅降低了本地化的门槛并提高了迭代速度，但也带来字符串 ID 完整性、XML 合法性与编码（如 UTF-8 BOM、特殊字符转义）、翻译滞后于新功能等协作与质量挑战。",
+    "use_cases": "适用于开源或商业桌面软件的多语言界面管理、社区驱动的翻译贡献流程（类似 Crowdin/Weblate 的工作方式）、语言包热更新与增量发布，以及通过 CI 脚本校验各语言 XML 的合法性、ID 覆盖率与占位符一致性。",
+    "thinking_question": "当某个语言文件缺少新版新增的字符串 ID、或包含非法 XML 字符导致解析失败时，程序应该怎样“优雅降级”：回退到英文、直接显示字符串 ID，还是启动时给出提示并继续运行？不同策略对用户体验和翻译贡献者的反馈效率各有什么影响？"
   }
 }

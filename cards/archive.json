@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-21",
+    "repo_name": "notepad-plus-plus/notepad-plus-plus",
+    "repo_url": "https://github.com/notepad-plus-plus/notepad-plus-plus",
+    "repo_description": "Notepad++ official repository",
+    "language": "C++",
+    "stars": 30211,
+    "card_content": {
+      "core_point": "该仓库近期提交几乎全部是各语言 XML 翻译文件的更新，体现了通过“资源与代码分离”实现软件国际化（i18n）与社区协作本地化（l10n）的典型工程模式。",
+      "deep_understanding": "Notepad++ 把界面字符串抽离为每种语言一个独立的 XML 资源文件，C++ 核心代码只按字符串 ID 去读取，因此翻译者只需编辑 XML 就能参与贡献，无需理解或编译整个 C++ 工程，翻译更新也不必等待代码发版。这种解耦大幅降低了本地化的门槛并提高了迭代速度，但也带来字符串 ID 完整性、XML 合法性与编码（如 UTF-8 BOM、特殊字符转义）、翻译滞后于新功能等协作与质量挑战。",
+      "use_cases": "适用于开源或商业桌面软件的多语言界面管理、社区驱动的翻译贡献流程（类似 Crowdin/Weblate 的工作方式）、语言包热更新与增量发布，以及通过 CI 脚本校验各语言 XML 的合法性、ID 覆盖率与占位符一致性。",
+      "thinking_question": "当某个语言文件缺少新版新增的字符串 ID、或包含非法 XML 字符导致解析失败时，程序应该怎样“优雅降级”：回退到英文、直接显示字符串 ID，还是启动时给出提示并继续运行？不同策略对用户体验和翻译贡献者的反馈效率各有什么影响？"
+    }
+  },
+  {
     "date": "2026-12-20",
     "repo_name": "TriliumNext/Trilium",
     "repo_url": "https://github.com/TriliumNext/Trilium",
@@ -400,20 +414,6 @@
       "deep_understanding": "流式分页把数据获取和 UI 展示拆成可增量推进的流程：先展示首批内容，再根据滚动或交互继续加载后续数据。对于桌面 GUI 框架而言，这有助于降低首屏延迟、减少内存峰值，并让长列表类界面保持更顺畅的响应。",
       "use_cases": "适用于日志查看器、大型数据表格、文件浏览器、聊天记录、图片列表等需要展示大量条目并支持边滚动边加载的桌面应用场景。",
       "thinking_question": "在流式分页场景下，如果用户快速滚动导致多个加载请求乱序返回，应该如何设计状态管理和 UI 更新策略来保证数据顺序与界面一致性？"
-    }
-  },
-  {
-    "date": "2026-11-19",
-    "repo_name": "tokio-rs/tokio",
-    "repo_url": "https://github.com/tokio-rs/tokio",
-    "repo_description": "A runtime for writing reliable asynchronous applications with Rust. Provides I/O, networking, scheduling, timers, ...",
-    "language": "Rust",
-    "stars": 33734,
-    "card_content": {
-      "core_point": "LengthDelimitedCodec 应拒绝短于其长度字段所声明长度的帧，以保证帧边界解析的健壮性。",
-      "deep_understanding": "长度分隔协议依赖帧头中的长度字段来确定消息边界；若实际帧短于声明长度，继续解析可能造成错位、阻塞或错误地拼接后续数据。因此在编解码层尽早校验并拒绝非法帧，是保护上层协议和资源安全的重要防线。",
-      "use_cases": "适用于基于 TCP/Unix Socket 的自定义二进制协议、RPC 框架、消息队列和日志传输等场景，尤其需要按长度字段切分消息并防御畸形输入的流式服务。",
-      "thinking_question": "在流式解码中，你会如何区分“数据尚未到齐”和“帧长度字段非法/过短”？超时、最大帧长和错误恢复策略应如何配合设计？"
     }
   }
 ]
