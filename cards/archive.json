@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-22",
+    "repo_name": "model-checking/kani",
+    "repo_url": "https://github.com/model-checking/kani",
+    "repo_description": "A model checker for Rust programs.",
+    "language": "Rust",
+    "stars": 3962,
+    "card_content": {
+      "core_point": "Kani 是 Rust 的有界模型检验器：它把 Rust 程序（MIR）转成 CBMC 的验证条件，用符号执行加 SAT/SMT 求解来穷尽性检查断言、内存安全与函数契约是否成立。",
+      "deep_understanding": "与单元测试只覆盖少量输入不同，Kani 把循环展开到给定上界，把每条 assert!、越界检查、算术溢出和指针有效性都编码成逻辑公式，交给 CBMC 求解：公式不可满足即证明属性成立，可满足则返回一条具体反例（输入加执行路径）。近期合入的函数契约与循环契约（requires/ensures、loop invariant）让验证可以模块化——先证明被调函数满足其契约，再在调用处复用，避免整段循环展开；同时 Kani 会检查契约子句本身是否带副作用、检测契约检查中的递归，确保这些“规范”不会悄悄改变程序语义。",
+      "use_cases": "适合验证 unsafe 块与 FFI 边界的内存安全（指针解引用、切片越界、对齐）、并发原语的状态机不变量、解析器与密码学实现的边界条件，以及在 CI 中作为单元测试的补充，为 panic-free、无整数溢出、契约一致性等属性提供可复现的反例证据。",
+      "thinking_question": "如果契约本身写错了（比如 requires 太弱或 ensures 太松），Kani 的验证结果还可信吗？结合“契约子句副作用检查”和“递归检测”这两个最近的改动，想想你会怎么设计一套防止规范自我欺骗的验证流程？"
+    }
+  },
+  {
     "date": "2026-12-21",
     "repo_name": "notepad-plus-plus/notepad-plus-plus",
     "repo_url": "https://github.com/notepad-plus-plus/notepad-plus-plus",
@@ -400,20 +414,6 @@
       "deep_understanding": "它通过人工筛选和分类整理，帮助开发者快速发现 Claude Code 生态中的优质扩展与实践资源，降低信息检索和评估成本。近期由机器人自动更新 ticker 数据和 SVG，说明此类资源库不仅依赖内容策展，也需要自动化维护来保持活跃度与可读性。",
       "use_cases": "开发者可用它查找 Claude Code 插件、代理和开发工具；团队可参考其分类方式建设内部 AI 编码资源库；开源维护者可借鉴其自动化更新机制提升仓库运营效率。",
       "thinking_question": "当 Claude Code 生态资源快速增长时，如何设计一套可持续的筛选、分类与更新机制，确保 awesome 列表重质量而非数量？"
-    }
-  },
-  {
-    "date": "2026-11-20",
-    "repo_name": "fschutt/azul",
-    "repo_url": "https://github.com/fschutt/azul",
-    "repo_description": "Desktop GUI Framework",
-    "language": "Rust",
-    "stars": 6141,
-    "card_content": {
-      "core_point": "Azul 作为 Rust 桌面 GUI 框架，新增流式分页入口点，核心思想是让大数据集按需分批加载与渲染，而不是一次性载入全部内容。",
-      "deep_understanding": "流式分页把数据获取和 UI 展示拆成可增量推进的流程：先展示首批内容，再根据滚动或交互继续加载后续数据。对于桌面 GUI 框架而言，这有助于降低首屏延迟、减少内存峰值，并让长列表类界面保持更顺畅的响应。",
-      "use_cases": "适用于日志查看器、大型数据表格、文件浏览器、聊天记录、图片列表等需要展示大量条目并支持边滚动边加载的桌面应用场景。",
-      "thinking_question": "在流式分页场景下，如果用户快速滚动导致多个加载请求乱序返回，应该如何设计状态管理和 UI 更新策略来保证数据顺序与界面一致性？"
     }
   }
 ]

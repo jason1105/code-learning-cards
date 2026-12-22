@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-21",
-  "repo_name": "notepad-plus-plus/notepad-plus-plus",
-  "repo_url": "https://github.com/notepad-plus-plus/notepad-plus-plus",
-  "repo_description": "Notepad++ official repository",
-  "language": "C++",
-  "stars": 30211,
+  "date": "2026-12-22",
+  "repo_name": "model-checking/kani",
+  "repo_url": "https://github.com/model-checking/kani",
+  "repo_description": "A model checker for Rust programs.",
+  "language": "Rust",
+  "stars": 3962,
   "card_content": {
-    "core_point": "该仓库近期提交几乎全部是各语言 XML 翻译文件的更新，体现了通过“资源与代码分离”实现软件国际化（i18n）与社区协作本地化（l10n）的典型工程模式。",
-    "deep_understanding": "Notepad++ 把界面字符串抽离为每种语言一个独立的 XML 资源文件，C++ 核心代码只按字符串 ID 去读取，因此翻译者只需编辑 XML 就能参与贡献，无需理解或编译整个 C++ 工程，翻译更新也不必等待代码发版。这种解耦大幅降低了本地化的门槛并提高了迭代速度，但也带来字符串 ID 完整性、XML 合法性与编码（如 UTF-8 BOM、特殊字符转义）、翻译滞后于新功能等协作与质量挑战。",
-    "use_cases": "适用于开源或商业桌面软件的多语言界面管理、社区驱动的翻译贡献流程（类似 Crowdin/Weblate 的工作方式）、语言包热更新与增量发布，以及通过 CI 脚本校验各语言 XML 的合法性、ID 覆盖率与占位符一致性。",
-    "thinking_question": "当某个语言文件缺少新版新增的字符串 ID、或包含非法 XML 字符导致解析失败时，程序应该怎样“优雅降级”：回退到英文、直接显示字符串 ID，还是启动时给出提示并继续运行？不同策略对用户体验和翻译贡献者的反馈效率各有什么影响？"
+    "core_point": "Kani 是 Rust 的有界模型检验器：它把 Rust 程序（MIR）转成 CBMC 的验证条件，用符号执行加 SAT/SMT 求解来穷尽性检查断言、内存安全与函数契约是否成立。",
+    "deep_understanding": "与单元测试只覆盖少量输入不同，Kani 把循环展开到给定上界，把每条 assert!、越界检查、算术溢出和指针有效性都编码成逻辑公式，交给 CBMC 求解：公式不可满足即证明属性成立，可满足则返回一条具体反例（输入加执行路径）。近期合入的函数契约与循环契约（requires/ensures、loop invariant）让验证可以模块化——先证明被调函数满足其契约，再在调用处复用，避免整段循环展开；同时 Kani 会检查契约子句本身是否带副作用、检测契约检查中的递归，确保这些“规范”不会悄悄改变程序语义。",
+    "use_cases": "适合验证 unsafe 块与 FFI 边界的内存安全（指针解引用、切片越界、对齐）、并发原语的状态机不变量、解析器与密码学实现的边界条件，以及在 CI 中作为单元测试的补充，为 panic-free、无整数溢出、契约一致性等属性提供可复现的反例证据。",
+    "thinking_question": "如果契约本身写错了（比如 requires 太弱或 ensures 太松），Kani 的验证结果还可信吗？结合“契约子句副作用检查”和“递归检测”这两个最近的改动，想想你会怎么设计一套防止规范自我欺骗的验证流程？"
   }
 }
