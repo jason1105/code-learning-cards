@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-22",
-  "repo_name": "model-checking/kani",
-  "repo_url": "https://github.com/model-checking/kani",
-  "repo_description": "A model checker for Rust programs.",
-  "language": "Rust",
-  "stars": 3962,
+  "date": "2026-12-23",
+  "repo_name": "makeplane/plane",
+  "repo_url": "https://github.com/makeplane/plane",
+  "repo_description": "🔥🔥🔥 Open-source Jira, Linear, Monday, and ClickUp alternative. Plane is a modern project management platform to manage tasks, sprints, docs, and triage.",
+  "language": "TypeScript",
+  "stars": 64607,
   "card_content": {
-    "core_point": "Kani 是 Rust 的有界模型检验器：它把 Rust 程序（MIR）转成 CBMC 的验证条件，用符号执行加 SAT/SMT 求解来穷尽性检查断言、内存安全与函数契约是否成立。",
-    "deep_understanding": "与单元测试只覆盖少量输入不同，Kani 把循环展开到给定上界，把每条 assert!、越界检查、算术溢出和指针有效性都编码成逻辑公式，交给 CBMC 求解：公式不可满足即证明属性成立，可满足则返回一条具体反例（输入加执行路径）。近期合入的函数契约与循环契约（requires/ensures、loop invariant）让验证可以模块化——先证明被调函数满足其契约，再在调用处复用，避免整段循环展开；同时 Kani 会检查契约子句本身是否带副作用、检测契约检查中的递归，确保这些“规范”不会悄悄改变程序语义。",
-    "use_cases": "适合验证 unsafe 块与 FFI 边界的内存安全（指针解引用、切片越界、对齐）、并发原语的状态机不变量、解析器与密码学实现的边界条件，以及在 CI 中作为单元测试的补充，为 panic-free、无整数溢出、契约一致性等属性提供可复现的反例证据。",
-    "thinking_question": "如果契约本身写错了（比如 requires 太弱或 ensures 太松），Kani 的验证结果还可信吗？结合“契约子句副作用检查”和“递归检测”这两个最近的改动，想想你会怎么设计一套防止规范自我欺骗的验证流程？"
+    "core_point": "在 API 层对「外部标识符 + 来源」做唯一性校验，是防止跨记录身份冲突与数据污染的关键防线。",
+    "deep_understanding": "当系统集成多个外部来源（Slack、GitHub、Jira 等）时，业务表常带有 external_id 与 source 字段作为映射。若 PATCH 允许把某行的 external_id 改成另一行已占用的值，两条记录就会指向同一个外部对象，后续同步、去重、回写会互相覆盖且难以排查。稳妥做法是数据库层建 (external_id, source) 复合唯一索引作为最终保障，应用层提前校验并返回明确的冲突错误码，同时处理好并发写入的竞态与历史重复数据的迁移。",
+    "use_cases": "多源 issue 导入与同步、webhook 回写外部系统的 ID 映射表、SaaS 多租户集成中的去重与幂等写入，以及任何「本地实体 ↔ 外部实体」一一对应的场景。",
+    "thinking_question": "如果只依赖应用层「先查询、再写入」来做唯一性判断，在哪些并发场景下会失效？在已有重复数据的存量表上，如何安全地补上唯一索引而不中断线上写入？"
   }
 }
