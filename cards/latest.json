@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-23",
-  "repo_name": "makeplane/plane",
-  "repo_url": "https://github.com/makeplane/plane",
-  "repo_description": "🔥🔥🔥 Open-source Jira, Linear, Monday, and ClickUp alternative. Plane is a modern project management platform to manage tasks, sprints, docs, and triage.",
-  "language": "TypeScript",
-  "stars": 64607,
+  "date": "2026-12-24",
+  "repo_name": "jaywcjlove/reference",
+  "repo_url": "https://github.com/jaywcjlove/reference",
+  "repo_description": "面向开发者的技术速查清单（Cheat Sheets）集合，整理常见技术、工具与开发流程，帮助快速查阅关键信息，提高开发效率。",
+  "language": "Dockerfile",
+  "stars": 15246,
   "card_content": {
-    "core_point": "在 API 层对「外部标识符 + 来源」做唯一性校验，是防止跨记录身份冲突与数据污染的关键防线。",
-    "deep_understanding": "当系统集成多个外部来源（Slack、GitHub、Jira 等）时，业务表常带有 external_id 与 source 字段作为映射。若 PATCH 允许把某行的 external_id 改成另一行已占用的值，两条记录就会指向同一个外部对象，后续同步、去重、回写会互相覆盖且难以排查。稳妥做法是数据库层建 (external_id, source) 复合唯一索引作为最终保障，应用层提前校验并返回明确的冲突错误码，同时处理好并发写入的竞态与历史重复数据的迁移。",
-    "use_cases": "多源 issue 导入与同步、webhook 回写外部系统的 ID 映射表、SaaS 多租户集成中的去重与幂等写入，以及任何「本地实体 ↔ 外部实体」一一对应的场景。",
-    "thinking_question": "如果只依赖应用层「先查询、再写入」来做唯一性判断，在哪些并发场景下会失效？在已有重复数据的存量表上，如何安全地补上唯一索引而不中断线上写入？"
+    "core_point": "速查清单的核心价值在于把高频、低创造性的语法细节外置为可检索的短文本，从而释放认知资源专注设计与排错，背诵本身并不重要。",
+    "deep_understanding": "像 jaywcjlove/reference 这类仓库用 Markdown/Dockerfile 组织内容，每张清单只保留“最小可用语法 + 典型示例 + 易错点”，让查阅在几秒内完成。近期新增的 Taskfile、Maven 清单也说明了选材标准：配置繁琐、命令碎片化、官方文档偏长的工具链最值得做成速查表。完整的学习循环是：先查表把事做成，再在重复使用中自然记住，最后把自己踩过的坑回填进去。",
+    "use_cases": "接手陌生项目时快速回忆 Maven 生命周期与常用插件命令；在 CI/CD 中用 Taskfile 统一替代零散的 shell 脚本；团队新人入职时，把内部约定整理成同风格的清单，减少重复答疑成本。",
+    "thinking_question": "回顾你最近一周查过两次以上的命令或配置，它是否值得写进你自己的速查清单？如果要写，你会保留哪三行、又删掉哪些“看起来专业但平时几乎用不到”的内容？"
   }
 }
