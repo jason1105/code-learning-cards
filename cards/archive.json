@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-24",
+    "repo_name": "jaywcjlove/reference",
+    "repo_url": "https://github.com/jaywcjlove/reference",
+    "repo_description": "面向开发者的技术速查清单（Cheat Sheets）集合，整理常见技术、工具与开发流程，帮助快速查阅关键信息，提高开发效率。",
+    "language": "Dockerfile",
+    "stars": 15246,
+    "card_content": {
+      "core_point": "速查清单的核心价值在于把高频、低创造性的语法细节外置为可检索的短文本，从而释放认知资源专注设计与排错，背诵本身并不重要。",
+      "deep_understanding": "像 jaywcjlove/reference 这类仓库用 Markdown/Dockerfile 组织内容，每张清单只保留“最小可用语法 + 典型示例 + 易错点”，让查阅在几秒内完成。近期新增的 Taskfile、Maven 清单也说明了选材标准：配置繁琐、命令碎片化、官方文档偏长的工具链最值得做成速查表。完整的学习循环是：先查表把事做成，再在重复使用中自然记住，最后把自己踩过的坑回填进去。",
+      "use_cases": "接手陌生项目时快速回忆 Maven 生命周期与常用插件命令；在 CI/CD 中用 Taskfile 统一替代零散的 shell 脚本；团队新人入职时，把内部约定整理成同风格的清单，减少重复答疑成本。",
+      "thinking_question": "回顾你最近一周查过两次以上的命令或配置，它是否值得写进你自己的速查清单？如果要写，你会保留哪三行、又删掉哪些“看起来专业但平时几乎用不到”的内容？"
+    }
+  },
+  {
     "date": "2026-12-23",
     "repo_name": "makeplane/plane",
     "repo_url": "https://github.com/makeplane/plane",
@@ -400,20 +414,6 @@
       "deep_understanding": "该仓库以社区贡献为核心，近期提交展示了收录新项目、移除失效链接、修复重复条目等典型维护动作，体现了开源列表的持续治理机制。它不仅是项目索引，也反映了独立开发者的活跃方向和产品趋势，具有生态观察与学习参考价值。",
       "use_cases": "开发者可从中发现灵感、潜在竞品或合作机会；学习者可观察项目收录标准与社区协作流程；社区运营者可借鉴众包维护、去重和链接校验的实践模式。",
       "thinking_question": "如果你要维护一个类似的中国独立开发者项目列表，你会如何设计收录标准与审核流程，以兼顾信息质量、更新效率和社区贡献积极性？"
-    }
-  },
-  {
-    "date": "2026-11-22",
-    "repo_name": "huggingface/transformers",
-    "repo_url": "https://github.com/huggingface/transformers",
-    "repo_description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. ",
-    "language": "Python",
-    "stars": 169380,
-    "card_content": {
-      "core_point": "Hugging Face Transformers 是一个统一的模型定义框架，用一致接口覆盖文本、视觉、音频和多模态模型的推理与训练。",
-      "deep_understanding": "它的核心价值不只是提供预训练权重，而是把模型结构、配置、Tokenizer/Processor 与训练/推理流程解耦，让开发者能组合式地使用不同模型。近期提交也体现了工程化维护重点：CI 验证 main 分支、修复硬件后端测试期望、接入新模型并固定容器依赖，说明框架在模型覆盖广度和工程稳定性之间持续平衡。",
-      "use_cases": "可用于快速加载和微调 BERT、GPT、ViT、Whisper 等模型，构建文本分类、生成、图像识别、语音转写和多模态问答应用；也适合企业做原型验证、推理服务部署和训练流水线搭建。",
-      "thinking_question": "当框架同时追求模型覆盖广度、硬件后端兼容性和 CI 稳定性时，应如何设计抽象边界，避免新增模型与工程维护互相拖累？"
     }
   }
 ]
