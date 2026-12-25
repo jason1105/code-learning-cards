@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-24",
-  "repo_name": "jaywcjlove/reference",
-  "repo_url": "https://github.com/jaywcjlove/reference",
-  "repo_description": "面向开发者的技术速查清单（Cheat Sheets）集合，整理常见技术、工具与开发流程，帮助快速查阅关键信息，提高开发效率。",
-  "language": "Dockerfile",
-  "stars": 15246,
+  "date": "2026-12-25",
+  "repo_name": "firstcontributions/first-contributions",
+  "repo_url": "https://github.com/firstcontributions/first-contributions",
+  "repo_description": "🚀✨ Help beginners to contribute to open source projects",
+  "language": "",
+  "stars": 57322,
   "card_content": {
-    "core_point": "速查清单的核心价值在于把高频、低创造性的语法细节外置为可检索的短文本，从而释放认知资源专注设计与排错，背诵本身并不重要。",
-    "deep_understanding": "像 jaywcjlove/reference 这类仓库用 Markdown/Dockerfile 组织内容，每张清单只保留“最小可用语法 + 典型示例 + 易错点”，让查阅在几秒内完成。近期新增的 Taskfile、Maven 清单也说明了选材标准：配置繁琐、命令碎片化、官方文档偏长的工具链最值得做成速查表。完整的学习循环是：先查表把事做成，再在重复使用中自然记住，最后把自己踩过的坑回填进去。",
-    "use_cases": "接手陌生项目时快速回忆 Maven 生命周期与常用插件命令；在 CI/CD 中用 Taskfile 统一替代零散的 shell 脚本；团队新人入职时，把内部约定整理成同风格的清单，减少重复答疑成本。",
-    "thinking_question": "回顾你最近一周查过两次以上的命令或配置，它是否值得写进你自己的速查清单？如果要写，你会保留哪三行、又删掉哪些“看起来专业但平时几乎用不到”的内容？"
+    "core_point": "开源贡献的入门流程：Fork → Clone → 建立分支 → 修改 → Commit → Push → Pull Request。每个 PR 都构成一次完整的协作流程。",
+    "deep_understanding": "first-contributions 把开源协作流程简化为“在 Contributors 列表里加一行自己的名字”，让新手可以在没有风险的情况下体验真实项目的完整协作机制。这个仓库真正训练的是 Git 分支管理、提交信息规范、与上游仓库同步（merge/rebase）以及面对 review 的沟通习惯，而不只是写代码。每天数十条格式相似的 PR 之所以能被维护者处理，靠的是模板、自动化检查和“约定优先于配置”的协作纪律。",
+    "use_cases": "适合第一次参与开源的新手，帮助其跑通首个 PR；适合团队新人熟悉 Git 工作流和代码评审流程；适合作为公司内部仓库 onboarding 文档的示例；也适合教学场景中演示 fork、分支与 PR 的完整流程。",
+    "thinking_question": "如果五万人都往同一个文件的末尾追加一行，冲突会呈指数级增长。你会如何设计机制，比如拆分文件、用自动化脚本校验、引入机器人，让这个流程在规模扩大十倍后依然顺畅？"
   }
 }
