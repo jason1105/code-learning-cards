@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-25",
+    "repo_name": "firstcontributions/first-contributions",
+    "repo_url": "https://github.com/firstcontributions/first-contributions",
+    "repo_description": "🚀✨ Help beginners to contribute to open source projects",
+    "language": "",
+    "stars": 57322,
+    "card_content": {
+      "core_point": "开源贡献的入门流程：Fork → Clone → 建立分支 → 修改 → Commit → Push → Pull Request。每个 PR 都构成一次完整的协作流程。",
+      "deep_understanding": "first-contributions 把开源协作流程简化为“在 Contributors 列表里加一行自己的名字”，让新手可以在没有风险的情况下体验真实项目的完整协作机制。这个仓库真正训练的是 Git 分支管理、提交信息规范、与上游仓库同步（merge/rebase）以及面对 review 的沟通习惯，而不只是写代码。每天数十条格式相似的 PR 之所以能被维护者处理，靠的是模板、自动化检查和“约定优先于配置”的协作纪律。",
+      "use_cases": "适合第一次参与开源的新手，帮助其跑通首个 PR；适合团队新人熟悉 Git 工作流和代码评审流程；适合作为公司内部仓库 onboarding 文档的示例；也适合教学场景中演示 fork、分支与 PR 的完整流程。",
+      "thinking_question": "如果五万人都往同一个文件的末尾追加一行，冲突会呈指数级增长。你会如何设计机制，比如拆分文件、用自动化脚本校验、引入机器人，让这个流程在规模扩大十倍后依然顺畅？"
+    }
+  },
+  {
     "date": "2026-12-24",
     "repo_name": "jaywcjlove/reference",
     "repo_url": "https://github.com/jaywcjlove/reference",
@@ -400,20 +414,6 @@
       "deep_understanding": "它与主流 RAG 的根本差异在于：检索对象不是模糊的向量相似度，而是结构化关系，例如谁调用了谁、哪个字段来自哪张表、哪段文档描述了这个模块；因此答案可溯源、可审计。解析在本地确定性执行，同一份代码重复运行会得到同一张图，便于在 CI 和团队协作中复现与评审。它以 /graphify 技能的形式接入 Claude Code、Cursor、Codex、Gemini CLI，让编程 Agent 直接以图查询代替“猜相似片段”。",
       "use_cases": "适合接手大型遗留仓库时做调用链与影响面分析：改动某个函数前，先查清上下游依赖；也适合跨代码、SQL schema 与设计文档的溯源问答，如“这个 API 字段落到哪张表的哪一列、需求文档怎么定义”；在金融、医疗等数据不便外发的离线环境中尤其实用，因为不需要嵌入模型或向量数据库；还可放进 CI，检测代码变更后文档与 schema 是否发生漂移。",
       "thinking_question": "当仓库每天都有大量提交时，“确定性全量解析 + 每条边可解释”这套设计要如何在增量更新与查询新鲜度之间取舍？在哪些场景下，图查询反而会不如向量检索灵活？"
-    }
-  },
-  {
-    "date": "2026-11-23",
-    "repo_name": "1c7/chinese-independent-developer",
-    "repo_url": "https://github.com/1c7/chinese-independent-developer",
-    "repo_description": "👩🏿‍💻👨🏾‍💻👩🏼‍💻👨🏽‍💻👩🏻‍💻中国独立开发者项目列表 -- 分享大家都在做什么",
-    "language": "",
-    "stars": 62275,
-    "card_content": {
-      "core_point": "开源项目列表通过社区众包协作持续收录、校验和更新独立开发者项目，形成动态的生态观察窗口。",
-      "deep_understanding": "该仓库以社区贡献为核心，近期提交展示了收录新项目、移除失效链接、修复重复条目等典型维护动作，体现了开源列表的持续治理机制。它不仅是项目索引，也反映了独立开发者的活跃方向和产品趋势，具有生态观察与学习参考价值。",
-      "use_cases": "开发者可从中发现灵感、潜在竞品或合作机会；学习者可观察项目收录标准与社区协作流程；社区运营者可借鉴众包维护、去重和链接校验的实践模式。",
-      "thinking_question": "如果你要维护一个类似的中国独立开发者项目列表，你会如何设计收录标准与审核流程，以兼顾信息质量、更新效率和社区贡献积极性？"
     }
   }
 ]
