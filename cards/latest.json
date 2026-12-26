@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-25",
-  "repo_name": "firstcontributions/first-contributions",
-  "repo_url": "https://github.com/firstcontributions/first-contributions",
-  "repo_description": "🚀✨ Help beginners to contribute to open source projects",
-  "language": "",
-  "stars": 57322,
+  "date": "2026-12-26",
+  "repo_name": "bee-san/RustScan",
+  "repo_url": "https://github.com/bee-san/RustScan",
+  "repo_description": "🤖 The Modern Port Scanner 🤖",
+  "language": "Rust",
+  "stars": 21025,
   "card_content": {
-    "core_point": "开源贡献的入门流程：Fork → Clone → 建立分支 → 修改 → Commit → Push → Pull Request。每个 PR 都构成一次完整的协作流程。",
-    "deep_understanding": "first-contributions 把开源协作流程简化为“在 Contributors 列表里加一行自己的名字”，让新手可以在没有风险的情况下体验真实项目的完整协作机制。这个仓库真正训练的是 Git 分支管理、提交信息规范、与上游仓库同步（merge/rebase）以及面对 review 的沟通习惯，而不只是写代码。每天数十条格式相似的 PR 之所以能被维护者处理，靠的是模板、自动化检查和“约定优先于配置”的协作纪律。",
-    "use_cases": "适合第一次参与开源的新手，帮助其跑通首个 PR；适合团队新人熟悉 Git 工作流和代码评审流程；适合作为公司内部仓库 onboarding 文档的示例；也适合教学场景中演示 fork、分支与 PR 的完整流程。",
-    "thinking_question": "如果五万人都往同一个文件的末尾追加一行，冲突会呈指数级增长。你会如何设计机制，比如拆分文件、用自动化脚本校验、引入机器人，让这个流程在规模扩大十倍后依然顺畅？"
+    "core_point": "RustScan 的核心设计是「用 Rust 异步并发做秒级端口发现，再把结果交给 Nmap 做深度识别」，而 3.0.0 新增的结构化导出（JSON/CSV/Nmap XML）和管道输入，让它从供人查看的命令行工具，升级为可编排流水线中的一个标准环节。",
+    "deep_understanding": "传统端口扫描器容易受限于扫描速度或脚本能力：RustScan 用异步并发在第一阶段快速完成全端口探测，再通过 -- 把发现开放的端口交给 Nmap 执行服务识别与 NSE 脚本，从而兼顾速度与准确性。此次新增的 JSON/CSV/Nmap-style XML 导出、stdin 管道接收目标、--host-port 精简输出，体现了 Unix 哲学的「输入输出可组合」：下游工具不再需要脆弱的正则解析，而是直接读取稳定的结构化字段。同时，--scripts-timeout 这种按脚本逐个超时的控制，说明工程上也在解决扫描结果可预测、可限时的问题，这对自动化任务至关重要。",
+    "use_cases": "在资产盘点或 CI/CD 安全流水线中，可以把子网或主机清单通过管道送入 RustScan，导出 JSON/XML 结果后写入数据库，再与上次结果做差分告警；渗透测试与红队演练中，用 --host-port 输出的 host:port 列表可以直接交给 httpx、nuclei 等进行后续探测；在合规审计场景下，保留 CSV 或 Nmap XML 作为可追溯的扫描证据，并能与 nmap -oX 产生的报告合并。",
+    "thinking_question": "如果你要把 RustScan 接入公司现有的资产发现流程，你会选择 JSON 还是 Nmap-style XML 作为中间数据格式？请从与 Nmap 生态的互通性、解析成本、字段扩展性与长期可维护性几个角度说明你的权衡。"
   }
 }
