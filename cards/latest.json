@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-26",
-  "repo_name": "bee-san/RustScan",
-  "repo_url": "https://github.com/bee-san/RustScan",
-  "repo_description": "🤖 The Modern Port Scanner 🤖",
-  "language": "Rust",
-  "stars": 21025,
+  "date": "2026-12-27",
+  "repo_name": "OpenHands/OpenHands",
+  "repo_url": "https://github.com/OpenHands/OpenHands",
+  "repo_description": "🙌 OpenHands: AI-Driven Development",
+  "language": "TypeScript",
+  "stars": 96477,
   "card_content": {
-    "core_point": "RustScan 的核心设计是「用 Rust 异步并发做秒级端口发现，再把结果交给 Nmap 做深度识别」，而 3.0.0 新增的结构化导出（JSON/CSV/Nmap XML）和管道输入，让它从供人查看的命令行工具，升级为可编排流水线中的一个标准环节。",
-    "deep_understanding": "传统端口扫描器容易受限于扫描速度或脚本能力：RustScan 用异步并发在第一阶段快速完成全端口探测，再通过 -- 把发现开放的端口交给 Nmap 执行服务识别与 NSE 脚本，从而兼顾速度与准确性。此次新增的 JSON/CSV/Nmap-style XML 导出、stdin 管道接收目标、--host-port 精简输出，体现了 Unix 哲学的「输入输出可组合」：下游工具不再需要脆弱的正则解析，而是直接读取稳定的结构化字段。同时，--scripts-timeout 这种按脚本逐个超时的控制，说明工程上也在解决扫描结果可预测、可限时的问题，这对自动化任务至关重要。",
-    "use_cases": "在资产盘点或 CI/CD 安全流水线中，可以把子网或主机清单通过管道送入 RustScan，导出 JSON/XML 结果后写入数据库，再与上次结果做差分告警；渗透测试与红队演练中，用 --host-port 输出的 host:port 列表可以直接交给 httpx、nuclei 等进行后续探测；在合规审计场景下，保留 CSV 或 Nmap XML 作为可追溯的扫描证据，并能与 nmap -oX 产生的报告合并。",
-    "thinking_question": "如果你要把 RustScan 接入公司现有的资产发现流程，你会选择 JSON 还是 Nmap-style XML 作为中间数据格式？请从与 Nmap 生态的互通性、解析成本、字段扩展性与长期可维护性几个角度说明你的权衡。"
+    "core_point": "依赖更新的自动化与分组管理（如 Dependabot 分组升级），是大型项目持续保持依赖健康、控制维护成本的关键工程实践。",
+    "deep_understanding": "OpenHands 近期提交几乎全部由 dependabot 生成，它把 i18next、eslint、oxlint、posthog-js 等生态的补丁或次版本升级按组聚合成少量 PR，从而显著减少 CI 运行次数、合并冲突和人工评审负担。这种“机器提 PR、CI 与测试把关”的流水线让依赖跟进成为常态化低成本动作，而不是积压到不得不做的紧急迁移。关键在于分组粒度与测试覆盖度的平衡：组太粗会让失败难以定位，组太细又会回到 PR 泛滥的老问题。",
+    "use_cases": "适用于前端或 monorepo 项目配置 dependabot.yml 分组规则（按框架、lint 工具链、i18n 等生态划分）并设固定周期批量升级；也可用于安全漏洞的紧急补丁响应、以及配合 CI、E2E 与灰度发布验证升级结果，避免自动升级引入回归。",
+    "thinking_question": "如果一次分组升级里同时包含多个依赖，而 CI 只给出“整体通过/失败”的结论，你会如何设计回滚与二分定位策略，快速找出是哪个依赖引入了问题？"
   }
 }
