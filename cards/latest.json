@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-27",
-  "repo_name": "OpenHands/OpenHands",
-  "repo_url": "https://github.com/OpenHands/OpenHands",
-  "repo_description": "🙌 OpenHands: AI-Driven Development",
+  "date": "2026-12-28",
+  "repo_name": "milind-soni/OpenMausBot",
+  "repo_url": "https://github.com/milind-soni/OpenMausBot",
+  "repo_description": "Open-source Grok Bot alternative with a virtual machine that bots can use",
   "language": "TypeScript",
-  "stars": 96477,
+  "stars": 33475,
   "card_content": {
-    "core_point": "依赖更新的自动化与分组管理（如 Dependabot 分组升级），是大型项目持续保持依赖健康、控制维护成本的关键工程实践。",
-    "deep_understanding": "OpenHands 近期提交几乎全部由 dependabot 生成，它把 i18next、eslint、oxlint、posthog-js 等生态的补丁或次版本升级按组聚合成少量 PR，从而显著减少 CI 运行次数、合并冲突和人工评审负担。这种“机器提 PR、CI 与测试把关”的流水线让依赖跟进成为常态化低成本动作，而不是积压到不得不做的紧急迁移。关键在于分组粒度与测试覆盖度的平衡：组太粗会让失败难以定位，组太细又会回到 PR 泛滥的老问题。",
-    "use_cases": "适用于前端或 monorepo 项目配置 dependabot.yml 分组规则（按框架、lint 工具链、i18n 等生态划分）并设固定周期批量升级；也可用于安全漏洞的紧急补丁响应、以及配合 CI、E2E 与灰度发布验证升级结果，避免自动升级引入回归。",
-    "thinking_question": "如果一次分组升级里同时包含多个依赖，而 CI 只给出“整体通过/失败”的结论，你会如何设计回滚与二分定位策略，快速找出是哪个依赖引入了问题？"
+    "core_point": "桌面端应用在多工作区切换、原生窗口缩放和页面恢复过程中，需要保证标签页状态与布局的稳定和一致，这考验的是客户端的状态管理与渲染健壮性。",
+    "deep_understanding": "近期提交集中在“切换工作区时保持桌面端标签页稳定”，并移除了冗余的纵向工作区切换器，这说明团队正在把界面交互简化为更少的状态入口，同时加强窗口 resize、页面崩溃恢复等边界情况的处理。对于带有虚拟机的 Bot 平台来说，虚拟机里的长任务由前端持续展示，任何状态丢失都会导致用户误判任务进度，因此“稳定”本身就是一项核心功能，而非体验上的额外改善。",
+    "use_cases": "多标签桌面 IDE、远程开发环境（浏览器与桌面双端）、Bot 沙箱执行面板以及需要窗口缩放和断线恢复的监控类应用，都面临同类问题：组件重挂载、布局抖动、状态回滚。",
+    "thinking_question": "如果要移除一个界面切换入口（比如纵向工作区切换器）来降低复杂度，你会如何权衡“减少选项”与“保留快速可达性”？又该如何设计自动化测试，保证在窗口 resize 和页面恢复后标签页状态不丢失？"
   }
 }
