@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-28",
-  "repo_name": "milind-soni/OpenMausBot",
-  "repo_url": "https://github.com/milind-soni/OpenMausBot",
-  "repo_description": "Open-source Grok Bot alternative with a virtual machine that bots can use",
-  "language": "TypeScript",
-  "stars": 33475,
+  "date": "2026-12-29",
+  "repo_name": "actix/actix-web",
+  "repo_url": "https://github.com/actix/actix-web",
+  "repo_description": "Actix Web is a powerful, pragmatic, and extremely fast web framework for Rust.",
+  "language": "Rust",
+  "stars": 25100,
   "card_content": {
-    "core_point": "桌面端应用在多工作区切换、原生窗口缩放和页面恢复过程中，需要保证标签页状态与布局的稳定和一致，这考验的是客户端的状态管理与渲染健壮性。",
-    "deep_understanding": "近期提交集中在“切换工作区时保持桌面端标签页稳定”，并移除了冗余的纵向工作区切换器，这说明团队正在把界面交互简化为更少的状态入口，同时加强窗口 resize、页面崩溃恢复等边界情况的处理。对于带有虚拟机的 Bot 平台来说，虚拟机里的长任务由前端持续展示，任何状态丢失都会导致用户误判任务进度，因此“稳定”本身就是一项核心功能，而非体验上的额外改善。",
-    "use_cases": "多标签桌面 IDE、远程开发环境（浏览器与桌面双端）、Bot 沙箱执行面板以及需要窗口缩放和断线恢复的监控类应用，都面临同类问题：组件重挂载、布局抖动、状态回滚。",
-    "thinking_question": "如果要移除一个界面切换入口（比如纵向工作区切换器）来降低复杂度，你会如何权衡“减少选项”与“保留快速可达性”？又该如何设计自动化测试，保证在窗口 resize 和页面恢复后标签页状态不丢失？"
+    "core_point": "在提供静态文件服务时，必须在 File::open 之前确认目标路径是普通文件，并拒绝 FIFO、设备文件和套接字等非普通文件，否则一个恶意文件就可能让 worker 线程永久阻塞。",
+    "deep_understanding": "File::open 遇到命名管道（FIFO）时会一直阻塞，直到有写端出现；读取 /dev/zero 这类设备文件则会返回无限数据，二者都能被用来发起廉价的拒绝服务攻击。因此 actix-files 会先用 symlink_metadata 检查 file_type().is_file()，并单独处理符号链接，再执行打开操作。更严谨的做法是在 open 之后对已获取的文件描述符再做一次 fstat 校验（或配合 O_NOFOLLOW、cap-std 等能力模型），以消除“检查与使用之间状态发生变化”的 TOCTOU 竞态窗口。",
+    "use_cases": "静态资源与前端 SPA 托管、文件下载或预览接口、用户上传目录的回显服务，以及多租户环境下用户可写目录的读取路径——任何“路径由外部输入决定、最终会执行 open”的场景都适用。",
+    "thinking_question": "“先校验再 open”仍存在 TOCTOU 竞态；如果攻击者在两次系统调用之间把普通文件替换成 FIFO，你会如何在 Rust 中设计一个真正无竞态的安全打开流程？"
   }
 }
