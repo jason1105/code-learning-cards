@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-30",
-  "repo_name": "tokio-rs/tokio",
-  "repo_url": "https://github.com/tokio-rs/tokio",
-  "repo_description": "A runtime for writing reliable asynchronous applications with Rust. Provides I/O, networking, scheduling, timers, ...",
-  "language": "Rust",
-  "stars": 34307,
+  "date": "2026-12-31",
+  "repo_name": "Snailclimb/JavaGuide",
+  "repo_url": "https://github.com/Snailclimb/JavaGuide",
+  "repo_description": "从 Java 面试到后端 + AI 全栈开发，覆盖 Java、Go、Python、计算机基础、数据库、分布式、高并发、系统设计、AI 应用开发和 Agent 面试。",
+  "language": "JavaScript",
+  "stars": 160130,
   "card_content": {
-    "core_point": "Tokio 正在把 io_uring 从可选特性演进为运行时构建阶段就完成初始化的基础设施；它的核心做法是用共享内存的 SQ/CQ 环形队列批量提交和收割 I/O，从而把频繁的 syscall 开销降到最低。",
-    "deep_understanding": "传统 epoll 模型下，每次读写几乎都要触发一次系统调用，而 io_uring 把提交（SQ）与完成（CQ）放进用户态与内核共享的环形缓冲区，仅在需要时调用 io_uring_enter 批量推进，因此在高并发小 I/O 场景下 syscall 成本显著下降。将 ring 的创建放在 runtime 构建时而不是首次 I/O，意味着初始化失败可以被提前暴露、延迟抖动被移出热路径，代价是未使用 I/O 的运行时也要付出一点启动开销。把默认 ring size 从更大值下调到 64，体现的是一种务实的资源权衡：每个 worker 线程各自持有一个 ring，内存占用随线程数线性增长，先给一个够用的默认值、再让用户按负载调优，比一开始就按大缓冲区预留更安全。",
-    "use_cases": "高吞吐网络服务（反向代理、RPC 框架、消息网关）能从批量提交中直接受益；文件 I/O 密集的场景（日志写入、本地存储引擎、静态资源服务）在 io_uring 上比传统线程池加阻塞文件的路径更自然；此外，对于需要评估是否开启 io_uring 特性的团队，理解 ring 的生命周期与默认大小也是做容量规划和压测基线的前提。",
-    "thinking_question": "假设你的服务跑在 N 个 worker 线程上，每个线程持有一个默认大小 64 的 ring：在什么样的负载特征下你会主动调大 ring size，又该如何从现象（例如提交队列满、submit 返回 -EBUSY，或延迟长尾抬高）判断瓶颈其实出在 ring 太小而非业务逻辑？"
+    "core_point": "Redis 通过惰性删除与定期删除相结合来处理过期 key，并配合 maxmemory 与淘汰策略共同管理内存，避免内存无界增长。",
+    "deep_understanding": "Redis 不会为每个过期键设置独立的定时任务，而是在访问时被动检查过期（惰性删除），并由后台周期性随机抽样清理（定期删除，默认每秒约 10 次）。这种设计在主线程开销上更克制，但也意味着过期键可能在一段时间内仍占用内存，最终依赖 maxmemory 触发淘汰策略作为保底。",
+    "use_cases": "电商限时优惠券缓存、验证码与登录态短周期缓存、热点数据 TTL 随机抖动以防集体过期、以及通过 allkeys-lru 或 volatile-lru 淘汰策略防止缓存占用超限。",
+    "thinking_question": "如果要基于 Redis 实现分布式锁并带有自动续期，你会如何设计 TTL 与续期机制，既保证节点崩溃后锁能在合理时间内自动释放，又不给业务性能带来明显压力？"
   }
 }
