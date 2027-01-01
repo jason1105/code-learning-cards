@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-31",
-  "repo_name": "Snailclimb/JavaGuide",
-  "repo_url": "https://github.com/Snailclimb/JavaGuide",
-  "repo_description": "从 Java 面试到后端 + AI 全栈开发，覆盖 Java、Go、Python、计算机基础、数据库、分布式、高并发、系统设计、AI 应用开发和 Agent 面试。",
-  "language": "JavaScript",
-  "stars": 160130,
+  "date": "2027-01-01",
+  "repo_name": "model-checking/kani",
+  "repo_url": "https://github.com/model-checking/kani",
+  "repo_description": "A model checker for Rust programs.",
+  "language": "Rust",
+  "stars": 4037,
   "card_content": {
-    "core_point": "Redis 通过惰性删除与定期删除相结合来处理过期 key，并配合 maxmemory 与淘汰策略共同管理内存，避免内存无界增长。",
-    "deep_understanding": "Redis 不会为每个过期键设置独立的定时任务，而是在访问时被动检查过期（惰性删除），并由后台周期性随机抽样清理（定期删除，默认每秒约 10 次）。这种设计在主线程开销上更克制，但也意味着过期键可能在一段时间内仍占用内存，最终依赖 maxmemory 触发淘汰策略作为保底。",
-    "use_cases": "电商限时优惠券缓存、验证码与登录态短周期缓存、热点数据 TTL 随机抖动以防集体过期、以及通过 allkeys-lru 或 volatile-lru 淘汰策略防止缓存占用超限。",
-    "thinking_question": "如果要基于 Redis 实现分布式锁并带有自动续期，你会如何设计 TTL 与续期机制，既保证节点崩溃后锁能在合理时间内自动释放，又不给业务性能带来明显压力？"
+    "core_point": "Kani 是一个面向 Rust 的有界模型检验器：它把 #[kani::proof] 函数编译成符号执行约束（底层基于 CBMC），用位级精度证明断言永不被违反，或给出具体的反例输入。",
+    "deep_understanding": "Kani 在 MIR 层将整数、指针与内存布局精确编码为 SAT 公式，既不像抽象解释那样丢失精度，也不像 fuzzing 那样依赖运气，而是对所有输入进行穷举式搜索。最近诸如「检查穿过裸指针的 place projection 是否越界」这类提交说明：它的可靠性取决于对每个投影、每个 rvalue 类型的严格建模，任何一处未检查都会让验证结论失真。",
+    "use_cases": "适合验证 unsafe 块、裸指针与 FFI 边界、加密或数值算法中的溢出和 panic 不变量；在 CI 中作为属性测试的补充手段；当验证失败时，它直接给出具体的输入，可作为回归用例复现并修复该 bug。",
+    "thinking_question": "Kani 做的是有界验证（循环需要 unwind 上界）。那么一个「验证通过」的结论，你怎么判断它是真的证明了正确性，还是只是循环尚未展开到会出错的那一步？"
   }
 }
